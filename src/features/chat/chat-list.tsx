@@ -161,7 +161,7 @@ export function ChatList({ query, selectedId }: ChatListProps) {
           entering={navigated ? (folder ? Enter.fromRight() : Enter.fromLeft()) : undefined}
           className="flex-1"
         >
-          <FlashList
+          <FlashList<ChatListRow>
             ref={list}
             data={rows}
             extraData={visibleIds}
@@ -170,7 +170,8 @@ export function ChatList({ query, selectedId }: ChatListProps) {
               setVisibleIds(new Set(viewableItems.flatMap(({ item }) => (item.kind === "chat" ? [item.chat.id] : []))));
             }}
             keyExtractor={(row) => (row.kind === "chat" ? row.chat.id : row.folder)}
-            getItemType={(row) => row.kind}
+            // FlashList still estimates rows past the end for a render after the list shrinks.
+            getItemType={(row: ChatListRow | undefined) => row?.kind}
             drawDistance={process.env.EXPO_OS === "web" ? 2000 : undefined}
             contentInsetAdjustmentBehavior="automatic"
             ListEmptyComponent={<NothingListed query={trimmed} filter={filter} />}

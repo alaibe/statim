@@ -58,7 +58,7 @@ export function MessageList({
   };
 
   return (
-    <FlashList
+    <FlashList<ChatMessage>
       ref={list}
       data={messages}
       onScroll={trackScroll}
@@ -67,7 +67,8 @@ export function MessageList({
       onStartReached={onStartReached}
       onStartReachedThreshold={0.5}
       keyExtractor={(message) => message.id}
-      getItemType={(message) => message.content.kind}
+      // FlashList still estimates rows past the end for a render after the list shrinks.
+      getItemType={(message: ChatMessage | undefined) => message?.content.kind}
       maintainVisibleContentPosition={{
         startRenderingFromBottom: true,
         autoscrollToBottomThreshold: 0.2,
