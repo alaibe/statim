@@ -7,19 +7,31 @@ https://docs.expo.dev/versions/v57.0.0/ before writing Expo, Expo Router or Reac
 ## Checks
 
 - Before you finish: `npm run format && npm run typecheck && npm run lint && npm test`.
-- CI also runs these on what you touched: for `src-tauri` or `src/core/usage/usage-vectors.json`,
-  `cargo clippy --all-targets --locked -- -D warnings` and `cargo test --locked` in `src-tauri`; for Swift,
-  `swift format lint --strict`; for shell, `shfmt -d -i 4 -ci -bn` and `shellcheck -S warning`.
-- The nightly ships main every morning, so every commit on main passes them.
+- Also run, for what you touched (CI runs them all on every push):
+  - `src-tauri`, `src/core/usage/usage-vectors.json`, or `modules/on-device-ai/ios/AppleTranslation.swift`, which
+    `src-tauri/build.rs` compiles on a Mac only:
+    `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked -- -D warnings` and
+    `cargo test --manifest-path src-tauri/Cargo.toml --locked`. tauri-build needs TDLib, which a worktree lacks:
+    `./scripts/tdlib.sh desktop` first.
+  - Swift: `git ls-files -zco --exclude-standard '*.swift' | xargs -0 swift format lint --strict`. CI's
+    `--recursive .` would also lint the ignored `node_modules`, `ios` and `priv` here.
+  - A script with a sh or bash shebang: `bash -n`, `shfmt -d -i 4 -ci -bn` and `shellcheck -S warning`.
+- CI never has `priv/`, but the main checkout's `npm run typecheck` and `npm test` take it in, so there run the four
+  commands one by one and leave a failure under `priv/` to the maintainer, except in `cli-docs.test.ts`: the only check
+  that `skills/statim/SKILL.md`, `src-tauri/cli/help.txt` and `src-tauri/cli/mcp.json` match `src/features/cli/`.
+  After changing the CLI, `CLI_DOCS_WRITE=1 npx jest priv/scripts/cli-docs.test.ts` rewrites them.
+- Only `release.yml` bundles the desktop app, after the nightly has tagged: after a change under `src`, also run
+  `npx expo export --platform web`, the bundle it builds.
+- The nightly ships main every morning, so every commit on main passes these.
 
 ## Rules
 
 - Delete obsolete code outright, with no compatibility layer, fallback, shim, legacy path or migration of old data, config or formats.
 - The account database changes only through `src/storage/schema.ts` and `npm run db:generate`; commit the SQL and leave shipped migrations as they are.
 - Comments are one line, and only where the reason isn't obvious from the code.
-- Change generated files at their source: `ios/` and `android/` from `app.json`; `src/storage/migrations/index.ts` with `npm run db:bundle`; `src/global.css` and `src/design/laibe/tokens.json` with `npm run tokens`; `skills/statim/SKILL.md`, `src-tauri/cli/help.txt`, `src-tauri/cli/mcp.json`, the icons, `chat-pattern-tile.ts` and the token lists with the generators in `priv/`.
+- Change generated files at their source: `ios/` and `android/` from `app.json`; `src/storage/migrations/index.ts` with `npm run db:bundle`; `src/global.css` and `src/design/laibe/tokens.json` with `npm run tokens`; `skills/statim/SKILL.md`, `src-tauri/cli/help.txt`, `src-tauri/cli/mcp.json`, the icons and the token lists with the generators in `priv/`.
 - `priv/` is gitignored and holds the maintainer's material and tooling; a worktree has none, so use the main checkout's.
-- Screenshots follow the design system's `patterns/screenshots.md`: `screenshots/capture.sh site|store-ios|store-android` runs the flows `screenshots/site.yaml` (the guide's, into laibe) and `screenshots/store.yaml` (into `screenshots/store/`), and the weekly Screenshots workflow commits them. A new screen worth showing gets its step in the flow.
+- Screenshots follow the design system's `patterns/screenshots.md`: `screenshots/capture.sh site|store-ios|store-android` runs the flows `screenshots/site.yaml` (the guide's, into laibe) and `screenshots/store.yaml` (into `screenshots/store/`), and the weekly Screenshots workflow commits all but `store-android`, which runs by hand. A new screen worth showing gets its step in the flow.
 - `.web.ts(x)` is the desktop app, never a browser build, and each platform file needs a non-platform neighbour.
 - `index.js` loads `src/polyfills` before Expo Router: viem and WalletConnect capture `globalThis.crypto` as they evaluate.
 - Protocols live in `src/protocols/<name>/` behind `ChatSession`; persistence lives in `src/storage`.
