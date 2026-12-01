@@ -10,6 +10,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { type Span, search } from "@/lib/fuzzy";
+
 import { useThemeColors } from "../hooks/use-theme-colors";
 import { Icon, type IconName } from "../icon";
 import { useEscapeKey } from "../lib/escape-key";
@@ -47,21 +49,43 @@ interface CommandPaletteProps {
   onQuery(query: string): void;
 }
 
-/** `>` lists only actions, `#` only items; the rest matches every entry's name. */
-export function filterPalette(groups: readonly PaletteGroup[], query: string): PaletteGroup[] {
+export interface PaletteResults {
+  groups: PaletteGroup[];
+  spans: ReadonlyMap<PaletteEntry, readonly Span[]>;
+  /** Nothing matched: `groups` holds at most the closest entry. */
+  missed: boolean;
+}
+
+/** `>` lists only actions, `#` only items; the rest ranks entries by how well their name matches, best group first. */
+export function filterPalette(groups: readonly PaletteGroup[], query: string): PaletteResults {
   const raw = query.trimStart();
   const only = raw.startsWith(">") ? "action" : raw.startsWith("#") ? "item" : null;
-  const wanted = (only ? raw.slice(1) : raw).trim().toLowerCase();
-  return groups
+  const wanted = (only ? raw.slice(1) : raw).trim();
+  const listed = groups
     .map((group) => ({
       label: group.label,
       entries: group.entries.filter(
-        (entry) =>
-          (!only || entry.kind === only || (only === "action" && entry.kind === "place")) &&
-          (!wanted || entry.label.toLowerCase().includes(wanted)),
+        (entry) => !only || entry.kind === only || (only === "action" && entry.kind === "place"),
       ),
     }))
     .filter((group) => group.entries.length > 0);
+  if (!wanted) return { groups: listed, spans: new Map(), missed: !listed.length };
+  const { hits, near } = search(
+    listed.flatMap((group) => group.entries.map((entry) => ({ group, entry }))),
+    ({ entry }) => entry.label,
+    wanted,
+  );
+  const shown = new Map<PaletteGroup, PaletteEntry[]>();
+  for (const { item } of hits) {
+    const entries = shown.get(item.group);
+    if (entries) entries.push(item.entry);
+    else shown.set(item.group, [item.entry]);
+  }
+  return {
+    groups: [...shown].map(([group, entries]) => ({ label: group.label, entries })),
+    spans: new Map(hits.map(({ item, spans }) => [item.entry, spans])),
+    missed: near || !hits.length,
+  };
 }
 
 /** ⌘K: every action, every place and recent items by name. */
@@ -71,10 +95,9 @@ export function CommandPalette({ visible, onClose, groups, query, onQuery }: Com
   const [index, setIndex] = useState(0);
   useEscapeKey(visible, onClose);
 
-  const shown = useMemo(() => filterPalette(groups, query), [groups, query]);
+  const { groups: shown, spans, missed } = useMemo(() => filterPalette(groups, query), [groups, query]);
   const flat = shown.flatMap((group) => group.entries);
   const selected = Math.min(index, Math.max(flat.length - 1, 0));
-  const wanted = query.replace(/^[>#]/, "").trim().toLowerCase();
 
   const run = (entry: PaletteEntry, keepOpen = false) => {
     if (!keepOpen) onClose();
@@ -139,7 +162,7 @@ export function CommandPalette({ visible, onClose, groups, query, onQuery }: Com
       style={{ flexShrink: 1 }}
       contentContainerStyle={{ paddingBottom: Space[1] }}
     >
-      {flat.length === 0 ? (
+      {missed ? (
         <View style={{ paddingHorizontal: Space[4], paddingVertical: Space[3] }}>
           <Text tone="muted">No command matches “{query.trim()}”.</Text>
         </View>
@@ -181,7 +204,7 @@ export function CommandPalette({ visible, onClose, groups, query, onQuery }: Com
                   />
                 ) : null}
                 {entry.leading ?? (entry.icon ? <Icon name={entry.icon} size={16} tone="muted" /> : null)}
-                <Highlighted label={entry.label} wanted={wanted} content={entry.kind === "item"} />
+                <Highlighted label={entry.label} spans={spans.get(entry) ?? []} content={entry.kind === "item"} />
                 {entry.keys && desktop ? <Keys keys={entry.keys} sequence={entry.sequence} /> : null}
               </Pressable>
             );
@@ -246,21 +269,24 @@ const PROMPT = { ...textStyle("code"), fontSize: 15, lineHeight: 20 };
 const FOOTER = { ...textStyle("code"), fontSize: 11, lineHeight: 13 };
 
 /** The entry's name with the matched characters in `accent`. */
-function Highlighted({ label, wanted, content }: { label: string; wanted: string; content: boolean }) {
+function Highlighted({ label, spans, content }: { label: string; spans: readonly Span[]; content: boolean }) {
   const colors = useThemeColors();
   const style = content ? textStyle("body") : textStyle("control");
-  const at = wanted ? label.toLowerCase().indexOf(wanted) : -1;
+  const parts: React.ReactNode[] = [];
+  let at = 0;
+  for (const [start, end] of spans) {
+    parts.push(
+      label.slice(at, start),
+      <RNText key={start} style={{ color: colors.accent }}>
+        {label.slice(start, end)}
+      </RNText>,
+    );
+    at = end;
+  }
+  parts.push(label.slice(at));
   return (
     <RNText numberOfLines={1} style={[style, { flex: 1, color: colors.fg }]}>
-      {at < 0 ? (
-        label
-      ) : (
-        <>
-          {label.slice(0, at)}
-          <RNText style={{ color: colors.accent }}>{label.slice(at, at + wanted.length)}</RNText>
-          {label.slice(at + wanted.length)}
-        </>
-      )}
+      {parts}
     </RNText>
   );
 }
