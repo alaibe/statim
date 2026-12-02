@@ -13,7 +13,7 @@ export function openChatFromProfile(id: string): void {
 }
 
 export function openTab(href: Href): void {
-  router.navigate(href);
+  router.navigate(href, { withAnchor: true });
 }
 
 /** Back to the settings list, even when the page was opened from a chat. */
