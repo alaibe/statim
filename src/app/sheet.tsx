@@ -60,7 +60,9 @@ export default function SheetRoute() {
         <IconButton testID="sheet-close" icon="x" label="Close" onPress={() => shown?.onClose()} />
       </View>
       <PrimaryScope>
-        <View style={{ gap: Space[3], paddingTop: Space[2] }}>{shown?.children}</View>
+        <View collapsable={false} style={{ gap: Space[3], paddingTop: Space[2] }}>
+          {shown?.children}
+        </View>
       </PrimaryScope>
     </View>
   );
