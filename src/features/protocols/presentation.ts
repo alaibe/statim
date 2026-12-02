@@ -71,7 +71,7 @@ export function protocolTrouble(protocols: Partial<Record<ProtocolId, ProtocolCo
   const troubled = connectableProtocols().flatMap((descriptor) => {
     const connection = connectionFor(protocols, descriptor.id);
     if (connection.login) return [{ descriptor, failed: false }];
-    return connection.status === "error" ? [{ descriptor, failed: true }] : [];
+    return connection.error ? [{ descriptor, failed: true }] : [];
   });
   const [first] = troubled;
   if (!first) return null;

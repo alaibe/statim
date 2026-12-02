@@ -83,7 +83,11 @@ function ProtocolSettings({ descriptor }: { descriptor: ProtocolDescriptor }) {
               tone="danger"
               message="The last connection failed."
               detail={connection.error}
-              action={{ label: "Try again", onPress: () => accountRuntime.retryProtocol(descriptor.id) }}
+              action={
+                connection.status === "error"
+                  ? { label: "Try again", onPress: () => accountRuntime.retryProtocol(descriptor.id) }
+                  : undefined
+              }
             />
           ) : null}
 

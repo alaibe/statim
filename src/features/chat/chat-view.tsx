@@ -182,7 +182,7 @@ export function ChatView({ id, thread, onOpenThread, onBack }: ChatViewProps) {
 
       <View style={{ paddingBottom: insets.bottom }}>
         {onOpenThread ? <NewRepliesBar counts={newReplies} onOpen={onOpenThread} /> : null}
-        {chat && !isBot ? <EncryptionLine chat={chat} /> : null}
+        {chat && !isBot && chat.consent !== "request" ? <EncryptionLine chat={chat} /> : null}
         {chat ? (
           <ChatBar chat={chat} permissions={permissions} title={chatTitle(chat, selfId, nameFor)}>
             <Composer

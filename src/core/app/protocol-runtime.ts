@@ -131,7 +131,8 @@ export class ProtocolRuntime {
     const protocolId = descriptor.id;
     const subscriptions: Unsubscribe[] = [];
     this.subscriptions.set(protocolId, subscriptions);
-    this.setProtocol(protocolId, { ...NO_CONNECTION, status: "connecting" });
+    const { error } = connectionFor(useChatStore.getState().protocols, protocolId);
+    this.setProtocol(protocolId, { ...NO_CONNECTION, status: "connecting", error });
     let session: ChatSession | null = null;
     try {
       session = await this.open(descriptor, input, storage, configs, active);

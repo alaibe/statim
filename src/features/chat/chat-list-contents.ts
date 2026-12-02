@@ -79,7 +79,7 @@ export function chatListContents({
     listed,
     requests,
     rows,
-    headings: headings(rows, chatPrefs),
+    headings: q ? new Map<string, string>() : headings(rows, chatPrefs),
     filtering,
     unseen: filter === "unread" ? unread.filter((c) => !held.has(c.id)).map((c) => c.id) : [],
     unreadHere: unread.length,
