@@ -3,7 +3,7 @@ import { create } from "zustand";
 
 import { orderChats, prefsFor } from "@/core/messaging/chat-prefs";
 import { useChatStore } from "@/core/messaging/chat-store";
-import { type ChatFilter, splitRequests } from "@/core/messaging/folders";
+import { type ChatFilter, type Folder, splitRequests } from "@/core/messaging/folders";
 import type { ChatId } from "@/core/messaging/types";
 import { type IconName, runNewestToastAction, toast } from "@/design";
 import { useChatListStore } from "@/features/chat/chat-list-store";
@@ -66,14 +66,14 @@ const SETTINGS_PAGES = [
 ] as const;
 
 export function openPlace(id: PlaceId): void {
-  const list = useChatListStore.getState();
-  if (id === "archive") {
-    list.setFolder("archive");
-    openTab("/chats");
-    return;
-  }
-  if (id === "chats") list.setFolder(null);
+  if (id === "archive") return openFolder("archive");
+  if (id === "chats") useChatListStore.getState().setFolder(null);
   openTab(PLACES.find((place) => place.id === id)?.href ?? "/chats");
+}
+
+export function openFolder(folder: Folder): void {
+  useChatListStore.getState().setFolder(folder);
+  openTab("/chats");
 }
 
 /** The place the route belongs to; a chat or a dialog belongs to Chats. */
@@ -316,10 +316,7 @@ export const COMMANDS: readonly Command[] = [
     label: "Blocked chats",
     group: "Go to",
     icon: "ban",
-    run: () => {
-      useChatListStore.getState().setFolder("blocked");
-      openTab("/chats");
-    },
+    run: () => openFolder("blocked"),
   },
   {
     id: "back",

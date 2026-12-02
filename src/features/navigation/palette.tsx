@@ -3,14 +3,17 @@ import { useState } from "react";
 
 import { orderChats } from "@/core/messaging/chat-prefs";
 import { useChatStore } from "@/core/messaging/chat-store";
-import { isUnreadHere, splitRequests } from "@/core/messaging/folders";
+import { homeFolder, isOwnFolder, isUnreadHere, splitRequests } from "@/core/messaging/folders";
 import { parseChatId } from "@/core/messaging/namespace";
+import type { NetworkId } from "@/core/messaging/networks";
 import type { Chat } from "@/core/messaging/types";
-import { CommandPalette, desktop, type PaletteEntry, type PaletteGroup } from "@/design";
+import { CommandPalette, desktop, NetworkMark, type PaletteEntry, type PaletteGroup } from "@/design";
 import { ChatAvatar } from "@/features/chat/chat-avatar";
+import { isFolded } from "@/features/chat/chat-list-contents";
 import { useChatTitles } from "@/features/chat/use-display-names";
+import { networkLabel } from "@/features/protocols/presentation";
 
-import { COMMANDS, type CommandScope, useOverlays } from "./commands";
+import { COMMANDS, type CommandScope, openFolder, useOverlays } from "./commands";
 import { openChat } from "./open";
 
 const RECENT = 6;
@@ -70,13 +73,29 @@ function PalettePanel() {
       sequence: command.sequence,
       run: () => command.run(scope),
     });
+    const networks = new Set(
+      ordered.flatMap((chat): NetworkId[] => {
+        const folder = homeFolder(chat, chatPrefs, isFolded);
+        return folder && !isOwnFolder(folder) ? [folder] : [];
+      }),
+    );
+    const folder = (network: NetworkId): PaletteEntry => ({
+      id: `folder:${network}`,
+      label: networkLabel(network),
+      kind: "place",
+      leading: <NetworkMark network={network} label={networkLabel(network)} size={20} square />,
+      run: () => openFolder(network),
+    });
     return [
       { label: searching ? "Chats" : unread.length ? "Unread and recent" : "Recent", entries: listed.map(item) },
       {
         label: "Actions",
         entries: commands.filter((c) => c.group !== "Go to" && c.icon).map(entry),
       },
-      { label: "Go to", entries: commands.filter((c) => c.group === "Go to").map(entry) },
+      {
+        label: "Go to",
+        entries: [...commands.filter((c) => c.group === "Go to").map(entry), ...[...networks].map(folder)],
+      },
     ];
   })();
 
