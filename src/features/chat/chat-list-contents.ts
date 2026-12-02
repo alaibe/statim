@@ -1,6 +1,7 @@
-import { type ChatPrefsMap, orderChats } from "@/core/messaging/chat-prefs";
+import { type ChatPrefsMap, orderChats, prefsFor } from "@/core/messaging/chat-prefs";
 import {
   type ChatFilter,
+  type ChatListRow,
   chatListRows,
   chatRow,
   type Folder,
@@ -21,6 +22,19 @@ import { protocolById } from "@/protocols";
 export const isFolded = (network: NetworkId) => isBridgedNetwork(network) || (protocolById(network)?.folded ?? true);
 
 export const crossesFolders = (filter: ChatFilter) => filter === "unread" || filter === "mentions";
+
+export const rowKey = (row: ChatListRow) => (row.kind === "chat" ? row.chat.id : row.folder);
+
+/** The labels above the first pinned chat and the first row after the pinned ones, by row key. */
+function headings(rows: readonly ChatListRow[], prefs: ChatPrefsMap): ReadonlyMap<string, string> {
+  const pinned = rows.map((row) => row.kind === "chat" && Boolean(prefsFor(prefs, row.chat.id).pinned));
+  const first = pinned.indexOf(true);
+  if (first < 0) return new Map();
+  const after = rows[pinned.lastIndexOf(true) + 1];
+  const labels = new Map([[rowKey(rows[first]!), "Pinned"]]);
+  if (after && !(after.kind === "folder" && isOwnFolder(after.folder))) labels.set(rowKey(after), "Recent");
+  return labels;
+}
 
 export function chatListContents({
   chats,
@@ -65,6 +79,7 @@ export function chatListContents({
     listed,
     requests,
     rows,
+    headings: headings(rows, chatPrefs),
     filtering,
     unseen: filter === "unread" ? unread.filter((c) => !held.has(c.id)).map((c) => c.id) : [],
     unreadHere: unread.length,

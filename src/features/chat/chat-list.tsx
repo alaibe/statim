@@ -2,7 +2,7 @@ import { FlashList, type FlashListRef, type ListRenderItemInfo } from "@shopify/
 import { useObserve } from "expo-observe";
 import { useIsFocused, useRouter } from "expo-router";
 import { useDeferredValue, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
-import { RefreshControl } from "react-native";
+import { RefreshControl, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { useAiConfig } from "@/core/ai/use-config";
 import { reportError } from "@/core/app/report-error";
@@ -26,7 +26,7 @@ import { FilterBar } from "@/features/chat/filter-bar";
 import { useChatTitles } from "@/features/chat/use-display-names";
 import { useUnreadCounts } from "@/features/chat/use-unread-counts";
 import { BlockSheet } from "./block";
-import { chatListContents, isFolded } from "./chat-list-contents";
+import { chatListContents, isFolded, rowKey } from "./chat-list-contents";
 import { ChatRow, ConnectingState, FolderRow } from "./chat-list-rows";
 import { ChatMenu, type ChatMenuTarget } from "./chat-menu";
 
@@ -91,7 +91,7 @@ export function ChatList({ query, selectedId }: ChatListProps) {
   const [kept, setKept] = useState({ view, ids: NO_IDS });
   const held = kept.view === view ? kept.ids : NO_IDS;
   const deferredQuery = useDeferredValue(query);
-  const { listed, requests, rows, filtering, unseen, unreadHere, mentionsHere, showNetwork } = useMemo(
+  const { listed, requests, rows, headings, filtering, unseen, unreadHere, mentionsHere, showNetwork } = useMemo(
     () =>
       chatListContents({
         chats,
@@ -128,6 +128,19 @@ export function ChatList({ query, selectedId }: ChatListProps) {
 
   const filterContext = { prefs: chatPrefs, readAt };
   const renderItem = ({ item: row }: ListRenderItemInfo<ChatListRow>) => {
+    const heading = headings.get(rowKey(row));
+    return heading ? (
+      <>
+        <View className="px-4 pb-1 pt-3">
+          <Text variant="label">{heading}</Text>
+        </View>
+        {renderRow(row)}
+      </>
+    ) : (
+      renderRow(row)
+    );
+  };
+  const renderRow = (row: ChatListRow) => {
     if (row.kind === "chat") {
       return (
         <ChatRow
@@ -169,7 +182,7 @@ export function ChatList({ query, selectedId }: ChatListProps) {
               if (!badgesOn) return;
               setVisibleIds(new Set(viewableItems.flatMap(({ item }) => (item.kind === "chat" ? [item.chat.id] : []))));
             }}
-            keyExtractor={(row) => (row.kind === "chat" ? row.chat.id : row.folder)}
+            keyExtractor={rowKey}
             // FlashList still estimates rows past the end for a render after the list shrinks.
             getItemType={(row: ChatListRow | undefined) => row?.kind}
             drawDistance={process.env.EXPO_OS === "web" ? 2000 : undefined}

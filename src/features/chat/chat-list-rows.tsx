@@ -75,6 +75,7 @@ export function ChatRow({
   const since = useChatStore((s) => s.readAt[chat.id] ?? 0);
   const readUpTo = useReadUpTo(chat);
   const lit = unread && !muted;
+  const mentioned = unread && (chat.mentionCount ?? 0) > 0;
 
   return (
     <SwipeableRow
@@ -112,7 +113,13 @@ export function ChatRow({
             {pinned ? <Icon name="pin" size={16} tone="muted" /> : null}
           </View>
         }
-        accessibilityLabel={[title, lit ? "unread" : null, attention?.label, chat.typing ? "typing" : preview]
+        accessibilityLabel={[
+          title,
+          lit ? "unread" : null,
+          mentioned ? "mentioned" : null,
+          attention?.label,
+          chat.typing ? "typing" : preview,
+        ]
           .filter(Boolean)
           .join(", ")}
         preview={chat.typing ? "typing…" : preview}
@@ -135,6 +142,7 @@ export function ChatRow({
         tags={
           attention || unread ? (
             <>
+              {mentioned ? <Tag tone="accent" label="@" /> : null}
               {attention ? <Tag tone={attention.tone} label={attention.label} /> : null}
               {unread ? <Count count={unreadBadge(chat, since, loaded)} lit={lit} /> : null}
             </>
