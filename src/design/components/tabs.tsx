@@ -1,9 +1,9 @@
-import { Text as RNText, ScrollView, View } from "react-native";
+import { Text as RNText, ScrollView, View, type ViewStyle } from "react-native";
 
 import { useThemeColors } from "../hooks/use-theme-colors";
 import { Icon, type IconName } from "../icon";
 import { desktop } from "../lib/platform";
-import { Control, FontSize, Radius, Space } from "../tokens";
+import { Control, FontSize, Layer, Radius, Space } from "../tokens";
 import { Pressable } from "./pressable";
 import { Text, textStyle } from "./text";
 
@@ -19,13 +19,22 @@ interface TabsProps<T extends string> {
   items: readonly TabItem<T>[];
   value: T;
   onChange(value: T): void;
+  /** On the desktop, stick to the top of the scrolling region, on the surface it scrolls over. */
+  sticky?: "bg" | "panel";
 }
 
+const STICKY = { position: "sticky", top: 0, zIndex: Layer.sticky } as unknown as ViewStyle;
+
 /** Views of the same thing on a 1px `line` baseline; the current one is `fg` over a glowing 2px `accent` underline. */
-export function Tabs<T extends string>({ items, value, onChange }: TabsProps<T>) {
+export function Tabs<T extends string>({ items, value, onChange, sticky }: TabsProps<T>) {
   const colors = useThemeColors();
   return (
-    <View style={{ height: Control.lg, borderBottomWidth: 1, borderColor: colors.line }}>
+    <View
+      style={[
+        { height: Control.lg, borderBottomWidth: 1, borderColor: colors.line },
+        sticky && desktop ? [STICKY, { backgroundColor: colors[sticky] }] : null,
+      ]}
+    >
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}

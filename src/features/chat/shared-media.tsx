@@ -26,13 +26,13 @@ export function SharedMedia({ chatId }: { chatId: ChatId }) {
 
   return (
     <>
-      <View className="mb-2">
-        <Tabs<MediaCategory>
-          items={TABS.map((entry) => ({ ...entry, count: counts[entry.id] }))}
-          value={tab}
-          onChange={setTab}
-        />
-      </View>
+      <Tabs<MediaCategory>
+        items={TABS.map((entry) => ({ ...entry, count: counts[entry.id] }))}
+        value={tab}
+        onChange={setTab}
+        sticky="panel"
+      />
+      <View className="h-2" />
 
       {entries.length === 0 ? (
         <Text tone="muted" className="px-4 py-6">
