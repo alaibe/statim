@@ -181,15 +181,17 @@ export function SettingsRow({
     <>
       {icon ? <Icon name={icon} size={20} tone={danger ? "danger" : "muted"} /> : null}
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <Text tone={off ? "subtle" : danger ? "danger" : "fg"}>{label}</Text>
+        <Text snug tone={off ? "subtle" : danger ? "danger" : "fg"}>
+          {label}
+        </Text>
         {description ? (
-          <Text size="sm" tone="muted">
+          <Text size="sm" snug tone="muted">
             {description}
           </Text>
         ) : null}
       </View>
       {value ? (
-        <Text tone="muted" numberOfLines={1} style={{ flexShrink: 1, maxWidth: "50%" }}>
+        <Text snug tone="muted" numberOfLines={1} style={{ flexShrink: 1, maxWidth: "50%" }}>
           {value}
         </Text>
       ) : null}

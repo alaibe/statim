@@ -38,7 +38,10 @@ export type TextTone = Extract<
 >;
 
 /** A role's face, size, line height and tracking, for a `TextInput` or a web element that draws its own text. */
-export function textStyle(variant: TextVariant, options: { strong?: boolean; size?: FontSizeName } = {}): TextStyle {
+export function textStyle(
+  variant: TextVariant,
+  options: { strong?: boolean; size?: FontSizeName; leading?: keyof typeof Leading } = {},
+): TextStyle {
   const role: Role = ROLES[variant];
   const size = FontSize[options.size ?? role.size];
   const weight: FontWeight = options.strong ? 600 : role.weight;
@@ -46,7 +49,7 @@ export function textStyle(variant: TextVariant, options: { strong?: boolean; siz
     fontFamily: fontFile(role.family, weight),
     fontWeight: "normal",
     fontSize: size,
-    lineHeight: Math.round(size * Leading[role.leading]),
+    lineHeight: Math.round(size * Leading[options.leading ?? role.leading]),
     letterSpacing: role.tracking ? Tracking[role.tracking] * size : undefined,
     textTransform: role.upper ? "uppercase" : undefined,
     fontVariant: role.tabular ? ["tabular-nums"] : undefined,
@@ -77,18 +80,34 @@ export interface TextProps extends Omit<RNTextProps, "style"> {
   align?: "left" | "center" | "right";
   /** `--glow-text`: an empty state's boot line, the status bar's running value. */
   glow?: boolean;
+  /** `snug` 1.35, for the titles and previews of rows and choices. */
+  snug?: boolean;
   /** Layout only: flex, margins, width. */
   className?: string;
   style?: TextLayoutStyle;
 }
 
-export function Text({ variant = "body", tone, strong, size, align, glow = false, style, ...props }: TextProps) {
+export function Text({
+  variant = "body",
+  tone,
+  strong,
+  size,
+  align,
+  glow = false,
+  snug = false,
+  style,
+  ...props
+}: TextProps) {
   const colors = useThemeColors();
   const role: Role = ROLES[variant];
   return (
     <RNText
       style={[
-        textStyle(variant, { strong, size: role.family === "sans" ? size : undefined }),
+        textStyle(variant, {
+          strong,
+          size: role.family === "sans" ? size : undefined,
+          leading: snug ? "snug" : undefined,
+        }),
         { color: colors[tone ?? role.tone], textAlign: align },
         glow ? glowText(colors) : null,
         style,

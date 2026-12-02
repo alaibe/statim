@@ -1,7 +1,7 @@
 import { Text as RNText, View } from "react-native";
 
 import { useThemeColors } from "../hooks/use-theme-colors";
-import { Radius, Space, withAlpha } from "../tokens";
+import { Radius, Space } from "../tokens";
 import { Text, textStyle } from "./text";
 
 const mac = typeof navigator !== "undefined" && /Mac/.test(navigator.userAgent);
@@ -40,7 +40,7 @@ const CAP = { ...textStyle("control"), fontSize: 11, lineHeight: 13 };
 export function Keycap({ label, onAccent = false }: { label: string; onAccent?: boolean }) {
   const colors = useThemeColors();
   if (onAccent) {
-    return <RNText style={[CAP, { color: withAlpha(colors["on-accent"], 0.6) }]}>{keyLabel(label)}</RNText>;
+    return <RNText style={[CAP, { color: colors["on-accent"] }]}>{keyLabel(label)}</RNText>;
   }
   return (
     <View

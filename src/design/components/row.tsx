@@ -81,7 +81,7 @@ export function Row({
         <View style={{ flexDirection: "row", alignItems: "center", gap: Space[2] }}>
           {leading && unread ? <UnreadDot /> : null}
           {typeof title === "string" ? (
-            <Text numberOfLines={1} strong={unread} tone={done ? "muted" : "fg"} style={{ flex: 1, minWidth: 0 }}>
+            <Text numberOfLines={1} snug strong={unread} tone={done ? "muted" : "fg"} style={{ flex: 1, minWidth: 0 }}>
               {title}
             </Text>
           ) : (
@@ -92,7 +92,7 @@ export function Row({
         {two ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: Space[2] }}>
             {typeof preview === "string" ? (
-              <Text size="sm" tone="muted" numberOfLines={previewLines} style={{ flex: 1, minWidth: 0 }}>
+              <Text size="sm" snug tone="muted" numberOfLines={previewLines} style={{ flex: 1, minWidth: 0 }}>
                 {preview}
               </Text>
             ) : (
