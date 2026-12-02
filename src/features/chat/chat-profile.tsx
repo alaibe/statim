@@ -28,7 +28,7 @@ import { useChatPermissions } from "@/features/chat/use-chat-permissions";
 import { useDisplayNames } from "@/features/chat/use-display-names";
 import { openChatFromProfile } from "@/features/navigation/open";
 import { useBack } from "@/features/navigation/use-back";
-import { protocolSubtitle } from "@/features/protocols/presentation";
+import { chatEncryption } from "@/features/protocols/presentation";
 import { type EnsProfile, resolveEnsProfile } from "@/lib/evm/ens-profile";
 import { useKeyedLoad } from "@/lib/use-keyed-load";
 import { BlockSheet, setBlocked } from "./block";
@@ -229,7 +229,7 @@ function ProfileTitle({
         {title}
       </Text>
       {ens?.name ? <Tag tone="ok" label={ens.paidUntil ? `ENS ${ens.paidUntil.getFullYear()}` : "ENS"} /> : null}
-      <Text variant="label">{protocolSubtitle(chat.protocol)}</Text>
+      <Text variant="label">{chatEncryption(chat)}</Text>
       {memberCount ? (
         <Text variant="meta">
           {memberCount} {chat.kind === "channel" ? "subscribers" : "members"}

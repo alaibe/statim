@@ -32,6 +32,8 @@ export interface MxRoom {
   canonicalAlias?: string;
   memberCount?: number;
   isDm: boolean;
+  /** Unset while the room's encryption is unknown. */
+  encrypted?: boolean;
   broadcast?: boolean;
   canSend?: boolean;
   /** The other side of a DM, when the SDK knows it. */

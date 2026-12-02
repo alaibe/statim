@@ -10,7 +10,8 @@ import { type ProtocolId, protocolOf } from "@/core/messaging/namespace";
 import type { ChatPermissions } from "@/core/messaging/permissions";
 import type { Chat, ChatId, ChatMessage, MessageContent, MessageId } from "@/core/messaging/types";
 import { readByPeer } from "@/core/messaging/unread";
-import { Button, EmptyState, Notice, Skeleton, toast, useEscapeKey, useThemeColors } from "@/design";
+import { Button, EmptyState, Icon, Notice, Skeleton, Text, toast, useEscapeKey, useThemeColors } from "@/design";
+import { chatEncryption, isEncrypted } from "@/features/protocols/presentation";
 import { BlockedBar } from "./block";
 import { repliesLabel } from "./bubble-shell";
 import { ChatHeader, PendingChatHeader } from "./chat-header";
@@ -183,6 +184,7 @@ export function ChatView({ id, thread, onOpenThread, onBack }: ChatViewProps) {
 
       <View style={{ paddingBottom: insets.bottom }}>
         {onOpenThread ? <NewRepliesBar counts={newReplies} onOpen={onOpenThread} /> : null}
+        {chat && !isBot ? <EncryptionLine chat={chat} /> : null}
         {chat ? (
           <ChatBar chat={chat} permissions={permissions} title={chatTitle(chat, selfId, nameFor)}>
             <Composer
@@ -310,9 +312,7 @@ function EmptyTranscript({
     <EmptyState
       boot={fetchingHistory ? "fetching history" : "no messages yet"}
       text={
-        isBot
-          ? "Type /commands to see what you can do in this chat."
-          : "Messages are end-to-end encrypted. Type /commands to see what you can do here."
+        isBot ? "Type /commands to see what you can do in this chat." : "Type /commands to see what you can do here."
       }
     />
   );
@@ -326,6 +326,17 @@ function LoadEarlierButton({ history, onPress }: { history: MessageHistoryState;
       ) : (
         <Button variant="ghost" size="sm" label="Load earlier messages" busy={history.loading} onPress={onPress} />
       )}
+    </View>
+  );
+}
+
+function EncryptionLine({ chat }: { chat: Chat }) {
+  return (
+    <View className="flex-row items-center gap-2 px-4 pt-2" testID="chat-encryption">
+      <Icon name={isEncrypted(chat) ? "lock" : "lock-open"} size={16} tone="muted" />
+      <Text variant="meta" numberOfLines={1} style={{ flex: 1 }}>
+        {chatEncryption(chat)}
+      </Text>
     </View>
   );
 }

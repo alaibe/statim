@@ -249,6 +249,10 @@ class RnMatrixClient implements MatrixApi {
       canonicalAlias: info.canonicalAlias,
       memberCount: Number(info.activeMembersCount),
       isDm: info.isDm,
+      encrypted:
+        info.encryptionState === sdk.EncryptionState.Unknown
+          ? undefined
+          : info.encryptionState === sdk.EncryptionState.Encrypted,
       broadcast: !info.isDm && !!power && requiredToSend > power.values().usersDefault,
       canSend: joined && (power ? power.canOwnUserSendMessage(messageType) : true),
       peer: info.isDm ? heroes.find((id) => id !== room.ownUserId() && !info.serviceMembers.includes(id)) : undefined,

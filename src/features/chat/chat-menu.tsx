@@ -2,7 +2,7 @@ import { type ChatPrefs, prefsFor } from "@/core/messaging/chat-prefs";
 import { useChatStore } from "@/core/messaging/chat-store";
 import type { Chat } from "@/core/messaging/types";
 import { Menu, type MenuAnchor, toast } from "@/design";
-import { protocolSubtitle } from "@/features/protocols/presentation";
+import { chatEncryption } from "@/features/protocols/presentation";
 
 import { setBlocked } from "./block";
 import { ChatAvatar } from "./chat-avatar";
@@ -42,7 +42,7 @@ export function ChatMenu({
       anchor={anchor}
       onClose={onClose}
       title={titleOf(chat)}
-      subtitle={protocolSubtitle(chat.protocol)}
+      subtitle={chatEncryption(chat)}
       leading={<ChatAvatar chat={chat} selfId={selfIdOf(chat)} size={40} />}
       items={[
         {

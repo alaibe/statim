@@ -3,6 +3,7 @@ import { LOCAL_PROTOCOL, type ProtocolId } from "@/core/messaging/namespace";
 import { BRIDGED_NETWORKS, isBridgedNetwork, type NetworkId } from "@/core/messaging/networks";
 import type { ChatProtocolMeta } from "@/core/messaging/protocol";
 import type { ProtocolDescriptor } from "@/core/messaging/registry";
+import type { Chat } from "@/core/messaging/types";
 import type { IconName, TagTone } from "@/design";
 import { connectableProtocols, protocolById } from "@/protocols";
 
@@ -85,15 +86,16 @@ export function protocolTrouble(protocols: Partial<Record<ProtocolId, ProtocolCo
     : { tone, message: `${descriptor.label} is waiting for you to sign in.`, action: "Sign in", page: descriptor.id };
 }
 
-export function protocolSubtitle(protocol: ProtocolId): string {
-  if (protocol === LOCAL_PROTOCOL) return "On this device only";
+type Encryption = Pick<Chat, "protocol" | "encrypted">;
 
-  const descriptor = protocolById(protocol);
-  if (!descriptor) return "Unknown protocol";
+export function isEncrypted(chat: Encryption): boolean {
+  return chat.encrypted ?? protocolById(chat.protocol)?.meta.properties.endToEndEncrypted ?? false;
+}
 
-  const { properties } = descriptor.meta;
-  if (!properties.endToEndEncrypted) return `${descriptor.label} · not end-to-end encrypted`;
-  return `${descriptor.label} · end-to-end encrypted`;
+export function chatEncryption(chat: Encryption): string {
+  if (chat.protocol === LOCAL_PROTOCOL) return "On this device only";
+  const label = protocolById(chat.protocol)?.label ?? "Unknown protocol";
+  return `${label} · ${isEncrypted(chat) ? "end-to-end encrypted" : "not end-to-end encrypted"}`;
 }
 
 export function describeProtocol(meta: ChatProtocolMeta): string {

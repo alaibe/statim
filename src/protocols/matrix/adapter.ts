@@ -724,6 +724,7 @@ export class MatrixSession implements ChatSession, MatrixCapabilities {
       id: chatIdOf(room.id),
       kind: isDm ? "dm" : room.broadcast ? "channel" : "group",
       canSend: room.canSend,
+      encrypted: room.encrypted,
       typing: this.typing.get(room.id) ?? false,
       ...(isDm && participant ? this.peerState(participant) : {}),
       network,

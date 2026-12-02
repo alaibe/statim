@@ -61,6 +61,7 @@ import LeafIcon from "lucide-react-native/icons/leaf";
 import LightbulbIcon from "lucide-react-native/icons/lightbulb";
 import LinkIcon from "lucide-react-native/icons/link";
 import LockIcon from "lucide-react-native/icons/lock";
+import LockOpenIcon from "lucide-react-native/icons/lock-open";
 import MailIcon from "lucide-react-native/icons/mail";
 import MailDotIcon from "lucide-react-native/icons/mail-dot";
 import MapPinIcon from "lucide-react-native/icons/map-pin";
@@ -185,6 +186,7 @@ const ICONS = {
   lightbulb: LightbulbIcon,
   link: LinkIcon,
   lock: LockIcon,
+  "lock-open": LockOpenIcon,
   mail: MailIcon,
   "mail-dot": MailDotIcon,
   "map-pin": MapPinIcon,

@@ -186,6 +186,8 @@ interface ChatFields<Id extends AnyChatId> {
   readonly draft?: string;
   readonly pendingJoinRequests?: number;
   readonly canSend?: boolean;
+  /** Whether the chat is end-to-end encrypted; unset where its protocol's answer holds. */
+  readonly encrypted?: boolean;
   readonly typing?: boolean;
   readonly online?: boolean;
   readonly lastSeenAt?: number;

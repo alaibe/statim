@@ -37,6 +37,8 @@ pub struct MxRoom {
     pub(super) canonical_alias: Option<String>,
     pub(super) member_count: u64,
     pub(super) is_dm: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(super) encrypted: Option<bool>,
     pub(super) broadcast: bool,
     pub(super) can_send: bool,
     #[serde(skip_serializing_if = "Option::is_none")]

@@ -92,6 +92,7 @@ impl Session {
             .chain(room.creators().unwrap_or_default().into_iter().map(|id| id.to_string()))
             .collect();
         let latest_id = joined.then(|| (**room).latest_event().event_id()).flatten();
+        let encryption = room.encryption_state();
         Some((
             MxRoom {
                 id: room.room_id().to_string(),
@@ -101,6 +102,7 @@ impl Session {
                 canonical_alias: room.canonical_alias().map(|alias| alias.to_string()),
                 member_count: room.active_members_count(),
                 is_dm,
+                encrypted: (!encryption.is_unknown()).then(|| encryption.is_encrypted()),
                 broadcast,
                 can_send,
                 peer,
