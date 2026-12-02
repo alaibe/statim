@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import Animated from "react-native-reanimated";
 
@@ -60,6 +60,8 @@ interface ComposerProps {
   onEditLast?(): void;
   banner?: ComposerBanner | null;
   onCancelBanner(): void;
+  /** Above the field: whether what you write is end-to-end encrypted. */
+  encryption?: ReactNode;
   pendingCommand: string | null;
   onRunningChange(label: string | null): void;
   onPendingCommandHandled(): void;
@@ -75,6 +77,7 @@ export function Composer({
   onEditLast,
   banner,
   onCancelBanner,
+  encryption,
   pendingCommand,
   onRunningChange,
   onPendingCommandHandled,
@@ -215,6 +218,7 @@ export function Composer({
         }}
       />
 
+      {encryption}
       {banner ? <ModeBanner banner={banner} editing={editing} onCancel={onCancelBanner} /> : null}
 
       <Animated.View layout={springLayout()} className="flex-row items-end gap-2 px-3 pb-2 pt-1">

@@ -182,9 +182,13 @@ export function ChatView({ id, thread, onOpenThread, onBack }: ChatViewProps) {
 
       <View style={{ paddingBottom: insets.bottom }}>
         {onOpenThread ? <NewRepliesBar counts={newReplies} onOpen={onOpenThread} /> : null}
-        {chat && !isBot && chat.consent !== "request" ? <EncryptionLine chat={chat} /> : null}
         {chat ? (
-          <ChatBar chat={chat} permissions={permissions} title={chatTitle(chat, selfId, nameFor)}>
+          <ChatBar
+            chat={chat}
+            permissions={permissions}
+            title={chatTitle(chat, selfId, nameFor)}
+            encryption={isBot ? null : <EncryptionLine chat={chat} />}
+          >
             <Composer
               chatId={id}
               kind={chat.kind}
@@ -195,6 +199,7 @@ export function ChatView({ id, thread, onOpenThread, onBack }: ChatViewProps) {
               onEditLast={lastEditable ? () => composer.edit(lastEditable) : undefined}
               banner={composer.banner(previewOf)}
               onCancelBanner={() => composer.cancel()}
+              encryption={isBot ? null : <EncryptionLine chat={chat} />}
               pendingCommand={pendingCommand}
               onPendingCommandHandled={clearPendingCommand}
               onRunningChange={(command) => {
@@ -330,7 +335,7 @@ function LoadEarlierButton({ history, onPress }: { history: MessageHistoryState;
 
 function EncryptionLine({ chat }: { chat: Chat }) {
   return (
-    <View className="flex-row items-center gap-2 px-4 pt-2" testID="chat-encryption">
+    <View className="flex-row items-center gap-2 px-4 py-1" testID="chat-encryption">
       <Icon name={isEncrypted(chat) ? "lock" : "lock-open"} size={16} tone="muted" />
       <Text variant="meta" numberOfLines={1} style={{ flex: 1 }}>
         {chatEncryption(chat)}
@@ -343,11 +348,13 @@ function ChatBar({
   chat,
   permissions,
   title,
+  encryption,
   children,
 }: {
   chat: Chat;
   permissions: ChatPermissions;
   title: string;
+  encryption: ReactNode;
   children: ReactNode;
 }) {
   if (chat.blocked) return <BlockedBar chatId={chat.id} />;
@@ -355,11 +362,17 @@ function ChatBar({
     return <RequestBar chatId={chat.id} name={title} canBlock={permissions.block} />;
   }
   if (permissions.send) return children;
-  if (chat.kind === "channel") return <ChannelMuteBar id={chat.id} />;
   return (
-    <View className="mx-4 mb-2">
-      <Notice tone="info" message="You can't send messages in this chat." />
-    </View>
+    <>
+      {encryption}
+      {chat.kind === "channel" ? (
+        <ChannelMuteBar id={chat.id} />
+      ) : (
+        <View className="mx-4 mb-2">
+          <Notice tone="info" message="You can't send messages in this chat." />
+        </View>
+      )}
+    </>
   );
 }
 
