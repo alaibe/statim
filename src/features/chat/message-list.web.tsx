@@ -11,15 +11,7 @@ const FOLLOW_SLACK_PX = 80;
 
 const rowId = (id: string) => `message-${id}`;
 
-export function MessageList({
-  ref,
-  messages,
-  renderMessage,
-  header,
-  footer,
-  topInset,
-  onStartReached,
-}: MessageListProps) {
+export function MessageList({ ref, messages, renderMessage, header, footer, onStartReached }: MessageListProps) {
   const scroller = useRef<ScrollView>(null);
   const node = () => scroller.current?.getScrollableNode() as HTMLElement | undefined;
   const row = (id: string) => node()?.querySelector<HTMLElement>(`#${CSS.escape(rowId(id))}`);
@@ -63,7 +55,7 @@ export function MessageList({
     <ScrollView
       ref={scroller}
       style={{ flexDirection: "column-reverse", overflowAnchor: "none" } as object}
-      contentContainerStyle={{ paddingTop: topInset, paddingBottom: 8 }}
+      contentContainerStyle={{ paddingBottom: 8 }}
       onScroll={onScroll}
       scrollEventThrottle={50}
     >

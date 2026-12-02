@@ -15,21 +15,12 @@ export interface MessageListProps {
   renderMessage(message: ChatMessage, index: number): ReactElement;
   header: ReactElement;
   footer: ReactElement | null;
-  topInset: number;
   onStartReached(): void;
 }
 
 const FOLLOW_SLACK_PX = 80;
 
-export function MessageList({
-  ref,
-  messages,
-  renderMessage,
-  header,
-  footer,
-  topInset,
-  onStartReached,
-}: MessageListProps) {
+export function MessageList({ ref, messages, renderMessage, header, footer, onStartReached }: MessageListProps) {
   const list = useRef<FlashListRef<ChatMessage>>(null);
   const following = useRef(true);
   const lastOffset = useRef(0);
@@ -75,7 +66,7 @@ export function MessageList({
       }}
       ListHeaderComponent={header}
       ListFooterComponent={footer}
-      contentContainerStyle={{ paddingTop: topInset, paddingBottom: 8 }}
+      contentContainerStyle={{ paddingBottom: 8 }}
       keyboardDismissMode="interactive"
       keyboardShouldPersistTaps="handled"
       renderItem={({ item, index }) => renderMessage(item, index)}

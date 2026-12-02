@@ -148,7 +148,6 @@ export function ChatView({ id, thread, onOpenThread, onBack }: ChatViewProps) {
           onOpen={() => setShowPinned(true)}
           onClose={() => setShowPinned(false)}
           onUnpin={permissions.pin ? (message) => void togglePin(message) : undefined}
-          top={8}
         />
 
         {messages.length === 0 ? (
@@ -177,7 +176,6 @@ export function ChatView({ id, thread, onOpenThread, onBack }: ChatViewProps) {
               </View>
             }
             footer={running ? <CommandPending label={`Running ${running}…`} /> : null}
-            topInset={pinnedMessages.length ? 62 : 0}
           />
         )}
       </View>
