@@ -112,7 +112,7 @@ export function ChatList({ query, selectedId }: ChatListProps) {
     setNavigated(true);
     setFolder(next);
   };
-  useEscapeKey(folder !== null, () => go(null));
+  useEscapeKey(folder !== null, () => go(null), false);
   const list = useSelectedInView({
     rows,
     listed,

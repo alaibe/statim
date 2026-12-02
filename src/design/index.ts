@@ -5,7 +5,7 @@ export { Icon, type IconName, type IconProps, type IconSize, type IconTone } fro
 export { cn } from "./lib/cn";
 export { contextMenu, type MenuAnchor } from "./lib/context-menu";
 export { DRAG_REGION } from "./lib/drag-region";
-export { overlayOpen, useEscapeKey } from "./lib/escape-key";
+export { escapeHeld, overlayOpen, useEscapeKey } from "./lib/escape-key";
 export { useInertOutside } from "./lib/inert-outside";
 export { PASS_THROUGH } from "./lib/pass-through";
 export { controlHeight, desktop } from "./lib/platform";

@@ -3,7 +3,7 @@ import { useEffect, useEffectEvent } from "react";
 
 import { useLockStore } from "@/core/account/lock-store";
 import type { ChatId } from "@/core/messaging/types";
-import { overlayOpen } from "@/design";
+import { escapeHeld, overlayOpen } from "@/design";
 
 import { COMMANDS, type Command, type CommandScope, menuCommand, useOverlays } from "./commands";
 import { useKeyState } from "./key-state";
@@ -55,7 +55,7 @@ export function useKeymap(segments: readonly string[], chatId: ChatId | undefine
         chordTimer = setTimeout(endChord, CHORD_WAIT);
         return;
       }
-      if (same(keys, ["esc"]) && (overlayOpen() || editing)) return;
+      if (same(keys, ["esc"]) && (escapeHeld() || editing)) return;
       if (overlayOpen() && !keys.includes("mod")) return;
 
       const command = commandFor(keys, editing, current);

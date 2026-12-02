@@ -41,7 +41,7 @@ interface ChatViewProps {
 
 export function ChatView({ id, thread, onOpenThread, onBack }: ChatViewProps) {
   const colors = useThemeColors();
-  useEscapeKey(Boolean(thread), onBack);
+  useEscapeKey(Boolean(thread), onBack, false);
   const insets = useSafeAreaInsets();
 
   const sessions = useChatStore((s) => s.sessions);
@@ -89,7 +89,7 @@ export function ChatView({ id, thread, onOpenThread, onBack }: ChatViewProps) {
   const previewOf = (target: ChatMessage) => replyPreview(target, nameFor);
 
   const composer = useComposerMode(id, followNewest, thread);
-  useEscapeKey(composer.mode.kind !== "compose", () => composer.cancel());
+  useEscapeKey(composer.mode.kind !== "compose", () => composer.cancel(), false);
 
   const isGroup = chat?.kind === "group";
   const botName = chat?.title ?? "Bot";
