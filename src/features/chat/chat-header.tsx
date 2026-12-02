@@ -6,6 +6,7 @@ import { selfIdFor, useChatStore } from "@/core/messaging/chat-store";
 import { chatTitle } from "@/core/messaging/display-names";
 import type { Chat, MessageId, ParticipantId } from "@/core/messaging/types";
 import { desktop, IconButton, PhoneHeader, Space, Text, useThemeColors } from "@/design";
+import { COMMANDS } from "@/features/navigation/commands";
 import { ChatAvatar } from "./chat-avatar";
 import { headerSubtitle } from "./header-subtitle";
 
@@ -16,7 +17,7 @@ interface ChatHeaderProps {
   onBack(): void;
 }
 
-/** The chat's title and its live state; one action: the chat's details, or closing the thread. */
+/** The chat's title and its live state; its actions, one on a phone: the chat's details, or closing the thread. */
 export function ChatHeader({ chat, thread, nameFor, onBack }: ChatHeaderProps) {
   const router = useRouter();
   const { id } = chat;
@@ -27,18 +28,27 @@ export function ChatHeader({ chat, thread, nameFor, onBack }: ChatHeaderProps) {
   const title = thread ? "Thread" : name;
   const subtitle = thread ? name : isBot ? (botTagline ?? "On this device only") : headerSubtitle(chat);
 
+  const search = (
+    <IconButton
+      icon="search"
+      label="Search in chat"
+      onPress={() => COMMANDS.find((command) => command.id === "find")?.run({ segments: [], chatId: id })}
+    />
+  );
+  const details = <IconButton icon="ellipsis" label="Chat details" onPress={() => router.push(`/profile/${id}`)} />;
   const action = thread ? (
     desktop ? (
       <IconButton icon="x" label="Close thread" onPress={onBack} />
     ) : undefined
   ) : isBot ? (
-    <IconButton
-      icon="search"
-      label="Search in chat"
-      onPress={() => router.push(`/search?chatId=${encodeURIComponent(id)}`)}
-    />
+    search
+  ) : desktop ? (
+    <View className="flex-row items-center gap-1">
+      {search}
+      {details}
+    </View>
   ) : (
-    <IconButton icon="ellipsis" label="Chat details" onPress={() => router.push(`/profile/${id}`)} />
+    details
   );
 
   if (!desktop) {
@@ -68,7 +78,7 @@ export function PendingChatHeader({ thread, onBack }: { thread?: MessageId; onBa
   );
 }
 
-/** The detail region's top row on the desktop: the item's title in mono, its live state, one ghost action. */
+/** The detail region's top row on the desktop: the item's title in mono, its live state, its ghost actions. */
 function DetailHeader({
   testID,
   leading,
