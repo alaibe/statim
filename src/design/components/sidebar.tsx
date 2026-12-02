@@ -21,6 +21,8 @@ export interface Place {
   /** Its accessible name with the count, `Requests, 3 waiting`; the label alone by default. */
   name?: string;
   keys?: readonly string[];
+  /** Keys pressed one after the other, `G` then a letter. */
+  sequence?: boolean;
   testID?: string;
 }
 
@@ -79,7 +81,7 @@ export function SidebarItem({ place, current, onPress, children }: SidebarItemPr
               <Badge />
             </View>
           ) : null}
-          {tooltip.shown ? <Tooltip label={tip} keys={place.keys} side="end" /> : null}
+          {tooltip.shown ? <Tooltip label={tip} keys={place.keys} sequence={place.sequence} side="end" /> : null}
         </>
       )}
     </Pressable>

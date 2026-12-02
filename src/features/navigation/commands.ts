@@ -46,7 +46,7 @@ export const PLACES = [
 
 export type PlaceId = (typeof PLACES)[number]["id"];
 
-/** The sidebar's groups top to bottom, which ⌘1… follow; settings sits at its foot under ⌘,. */
+/** The sidebar's groups top to bottom; settings sits at its foot under ⌘,. */
 export const RAIL = [
   ["chats", "contacts"],
   ["requests", "archive"],
@@ -157,14 +157,6 @@ export const COMMANDS: readonly Command[] = [
     label: "New message…",
     group: "Actions",
     icon: "square-pen",
-    keys: ["mod", "n"],
-    hint: "new",
-    run: () => router.push("/new-chat"),
-  },
-  {
-    id: "new",
-    label: "New message…",
-    group: "Actions",
     keys: ["n"],
     hint: "new",
     run: () => router.push("/new-chat"),
@@ -258,22 +250,12 @@ export const COMMANDS: readonly Command[] = [
     keys: ["mod", "z"],
     run: () => void runNewestToastAction(),
   },
-  ...RAIL.flat().map((id, index): Command => {
-    const place = PLACES.find((entry) => entry.id === id) ?? PLACES[0];
-    return {
-      id: `go-${id}`,
+  ...PLACES.map(
+    (place): Command => ({
+      id: `go-${place.id}`,
       label: place.label,
       group: "Go to",
       icon: place.icon,
-      keys: ["mod", String(index + 1)],
-      run: () => openPlace(id),
-    };
-  }),
-  ...PLACES.map(
-    (place): Command => ({
-      id: `chord-${place.id}`,
-      label: `Go to ${place.label.toLowerCase()}`,
-      group: "Go to",
       keys: ["g", place.chord],
       sequence: true,
       hint: place.label.toLowerCase(),
@@ -395,9 +377,9 @@ function focusComposer() {
 
 /** Each context's keys, in the status bar page's order; a key that can't run now isn't shown. */
 const HINTS: Partial<Record<HintContext, readonly string[]>> = {
-  list: ["next", "archive-chat", "new", "search", "palette"],
+  list: ["next", "archive-chat", "new-message", "search", "palette"],
   item: ["archive-chat", "reply", "palette"],
-  chord: PLACES.map((place) => `chord-${place.id}`),
+  chord: PLACES.map((place) => `go-${place.id}`),
 };
 
 const FIXED: Partial<Record<HintContext, Hint[]>> = {

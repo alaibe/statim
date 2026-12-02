@@ -114,14 +114,15 @@ function Places({ place }: { place: PlaceId }) {
   const account = useAccountStore((s) => activeAccount(s)?.label);
   const settings = PLACES.find((entry) => entry.id === "settings");
   const item = (entry: (typeof PLACES)[number]) => {
-    const index = (RAIL.flat() as readonly PlaceId[]).indexOf(entry.id);
     const waiting = entry.id === "requests" ? requests : 0;
+    const sequence = entry.id !== "settings";
     return (
       <SidebarItem
         key={entry.id}
         place={{
           ...entry,
-          keys: index < 0 ? ["mod", ","] : ["mod", String(index + 1)],
+          keys: sequence ? ["g", entry.chord] : ["mod", ","],
+          sequence,
           count: waiting,
           news: entry.id === "settings" && attention,
           name: waiting

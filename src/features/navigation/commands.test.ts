@@ -17,8 +17,6 @@ describe("the command registry", () => {
       ["mod", ","],
       ["mod", "f"],
       ["/"],
-      ["mod", "n"],
-      ["mod", "1"],
       ["f6"],
       ["shift", "f6"],
       ["mod", "["],
@@ -33,6 +31,8 @@ describe("the command registry", () => {
       ["?"],
     ];
     expect(shared.filter((keys) => !bound(keys))).toEqual([]);
+    const browsers = ["n", "t", "w", "1", "2", "3", "4", "5", "6", "7", "8", "9"].map((key) => ["mod", key]);
+    expect(browsers.filter(bound)).toEqual([]);
     expect(COMMANDS.filter((command) => command.sequence).map((command) => command.keys?.[0])).toContain("g");
   });
 
@@ -84,7 +84,7 @@ describe("the keymap", () => {
   it("leaves single letters and ⌘Z to a text field", () => {
     expect(commandFor(["n"], true, scope)).toBeUndefined();
     expect(commandFor(["mod", "z"], true, scope)).toBeUndefined();
-    expect(commandFor(["n"], false, scope)?.id).toBe("new");
+    expect(commandFor(["n"], false, scope)?.id).toBe("new-message");
     expect(commandFor(["mod", "k"], true, scope)?.id).toBe("palette");
   });
 

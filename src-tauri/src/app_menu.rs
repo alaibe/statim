@@ -138,8 +138,8 @@ fn go(app: &AppHandle) -> tauri::Result<Submenu<Wry>> {
         &[
             &page(app, "palette", "Command Palette…", Some("CmdOrCtrl+K"))?,
             &separator(app)?,
-            &page(app, "go-chats", "Chats", Some("CmdOrCtrl+1"))?,
-            &page(app, "go-contacts", "Contacts", Some("CmdOrCtrl+2"))?,
+            &page(app, "go-chats", "Chats", None)?,
+            &page(app, "go-contacts", "Contacts", None)?,
             &separator(app)?,
             &page(app, "filter-all", "All Chats", None)?,
             &page(app, "filter-unread", "Unread", None)?,
@@ -147,8 +147,8 @@ fn go(app: &AppHandle) -> tauri::Result<Submenu<Wry>> {
             &page(app, "filter-dms", "DMs", None)?,
             &page(app, "filter-groups", "Groups", None)?,
             &separator(app)?,
-            &page(app, "go-requests", "Requests", Some("CmdOrCtrl+3"))?,
-            &page(app, "go-archive", "Archive", Some("CmdOrCtrl+4"))?,
+            &page(app, "go-requests", "Requests", None)?,
+            &page(app, "go-archive", "Archive", None)?,
             &page(app, "blocked", "Blocked", None)?,
         ],
     )
@@ -168,7 +168,7 @@ fn history(app: &AppHandle) -> tauri::Result<Submenu<Wry>> {
 
 fn new_chat_items(app: &AppHandle) -> tauri::Result<[MenuItem<Wry>; 2]> {
     Ok([
-        page(app, "new-message", "New Message…", Some("CmdOrCtrl+N"))?,
+        page(app, "new-message", "New Message…", None)?,
         page(app, "new-group", "New Group…", None)?,
     ])
 }

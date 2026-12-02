@@ -19,7 +19,7 @@ import { openChat } from "./open";
 const RECENT = 6;
 
 /** Keys that only move or close have no name worth finding; the window's own commands need a window. */
-const UNLISTED = new Set(["new", "search", "next-arrow", "previous-arrow", "close-chat", "undo", "palette"]);
+const UNLISTED = new Set(["go-settings", "search", "next-arrow", "previous-arrow", "close-chat", "undo", "palette"]);
 
 /** The palette is the overlay store's: ⌘K, the app menu, and the phone's search field open it. */
 export function Palette() {
@@ -59,7 +59,6 @@ function PalettePanel() {
     const commands = COMMANDS.filter(
       (command) =>
         !UNLISTED.has(command.id) &&
-        !command.sequence &&
         !(command.keys?.length === 1 && /^[a-z]$/.test(command.keys[0]) && command.group === "Chat" && !command.icon) &&
         (desktop || command.group !== "Window") &&
         (!command.when || command.when(scope)),

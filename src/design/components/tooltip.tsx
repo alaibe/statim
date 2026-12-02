@@ -47,12 +47,13 @@ export function useTooltip() {
 interface TooltipProps {
   label: string;
   keys?: readonly string[];
+  sequence?: boolean;
   /** Beside its target, for a vertical stack at the window's edge such as the sidebar. */
   side?: "top" | "end";
 }
 
 /** `void`, a `line-strong` border, radius `sm`, mono `xs`, 8 from its target, with its shortcut as keycaps. */
-export function Tooltip({ label, keys, side = "top" }: TooltipProps) {
+export function Tooltip({ label, keys, sequence = false, side = "top" }: TooltipProps) {
   const colors = useThemeColors();
   const place =
     side === "end"
@@ -83,7 +84,7 @@ export function Tooltip({ label, keys, side = "top" }: TooltipProps) {
       <Text variant="meta" tone="fg" numberOfLines={1}>
         {label}
       </Text>
-      {keys ? <Keys keys={keys} /> : null}
+      {keys ? <Keys keys={keys} sequence={sequence} /> : null}
     </View>
   );
 }
