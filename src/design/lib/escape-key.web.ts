@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent } from "react";
 
-// What Esc closes or leaves, innermost last; Esc reaches only the top one.
+// What Esc closes or leaves, innermost last; Esc reaches only the top overlay, else the top view.
 const stack: { leave: () => void; overlay: boolean }[] = [];
 
 function onKey(event: KeyboardEvent) {
-  const top = stack.at(-1);
+  const top = stack.findLast((entry) => entry.overlay) ?? stack.at(-1);
   if (event.key !== "Escape" || !top) return;
   event.preventDefault();
   top.leave();
