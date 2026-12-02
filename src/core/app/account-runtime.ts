@@ -102,6 +102,10 @@ export class AccountRuntime {
     if (this.current && this.isCurrent(this.currentGeneration)) this.protocols.resume();
   }
 
+  retryProtocol(protocolId: ProtocolId): void {
+    if (this.current && this.isCurrent(this.currentGeneration)) this.protocols.retryNow(protocolId);
+  }
+
   private recover(protocolId: ProtocolId, lost?: ChatSession): void {
     const generation = this.currentGeneration;
     void this.serialize(async () => {

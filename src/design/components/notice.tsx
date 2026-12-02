@@ -1,6 +1,7 @@
 import { View } from "react-native";
 
 import { useThemeColors } from "../hooks/use-theme-colors";
+import type { IconName } from "../icon";
 import { type PressHandler } from "../lib/press";
 import { Layout, Radius, Space } from "../tokens";
 import { Button, IconButton } from "./button";
@@ -26,7 +27,7 @@ interface NoticeProps {
   /** An optional second line, in `muted`. */
   detail?: string;
   /** At most one action: a secondary button, `sm`. */
-  action?: { label: string; onPress: PressHandler; testID?: string };
+  action?: { label: string; onPress: PressHandler; trailingIcon?: IconName; testID?: string };
   /** Only for a notice that can be dismissed without fixing anything. */
   onDismiss?: () => void;
   /** Across the whole window under the title bar, for app-wide state. */
@@ -77,7 +78,15 @@ export function Notice({
           ) : null}
         </View>
       </View>
-      {action ? <Button size="sm" label={action.label} onPress={action.onPress} testID={action.testID} /> : null}
+      {action ? (
+        <Button
+          size="sm"
+          label={action.label}
+          trailingIcon={action.trailingIcon}
+          onPress={action.onPress}
+          testID={action.testID}
+        />
+      ) : null}
       {onDismiss ? <IconButton icon="x" label="Dismiss" size="sm" onPress={onDismiss} /> : null}
     </View>
   );

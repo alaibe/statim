@@ -201,7 +201,12 @@ export const protocolHandlers = {
   async "protocols sync"({ args }) {
     await whenAccountReady();
     const store = useChatStore.getState();
-    if (args.protocol) await store.syncProtocol(requireProtocol(args.protocol).id);
+    const only = args.protocol ? requireProtocol(args.protocol).id : undefined;
+    for (const { id } of connectableProtocols()) {
+      if ((!only || only === id) && connectionFor(store.protocols, id).status === "error")
+        accountRuntime.retryProtocol(id);
+    }
+    if (only) await store.syncProtocol(only);
     else await store.sync();
     return { data: { synced: args.protocol ?? "all" }, text: "Up to date." };
   },

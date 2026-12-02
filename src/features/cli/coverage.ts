@@ -111,6 +111,7 @@ export const ACCOUNT_RUNTIME: Record<Actions<AccountRuntime>, Covered> = {
   disconnect: "internal",
   setPluginEnabled: "plugins enable",
   updateProtocolConfig: "protocols config",
+  retryProtocol: "protocols sync",
   erase: "accounts erase",
   wasProactive: "internal",
   resume: "internal",

@@ -22,6 +22,7 @@ import {
 } from "@/design";
 import { useChatTitles } from "@/features/chat/use-display-names";
 import { protocolsNeedAttention } from "@/features/protocols/presentation";
+import { ProtocolBanner } from "@/features/protocols/protocol-banner";
 
 import { COMMANDS, openPlace, PLACES, type PlaceId, placeOf, RAIL } from "./commands";
 import { HistoryMenu } from "./history-menu";
@@ -72,6 +73,7 @@ export function AppFrame({ children }: PropsWithChildren) {
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <WindowTitle place={place} chatId={chatId} />
       <UpdateBanner />
+      <ProtocolBanner />
       <View style={{ flex: 1, minHeight: 0, flexDirection: "row" }}>
         <View {...region("sidebar")} style={{ zIndex: Layer.popover }}>
           <Places place={place} />

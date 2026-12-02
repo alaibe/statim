@@ -18,6 +18,7 @@ import { useChatListStore } from "@/features/chat/chat-list-store";
 import { useOverlays } from "@/features/navigation/commands";
 import { useConnectionSummary } from "@/features/navigation/connection";
 import { Palette } from "@/features/navigation/palette";
+import { ProtocolBanner } from "@/features/protocols/protocol-banner";
 
 export default function ChatsScreen() {
   const router = useRouter();
@@ -42,6 +43,7 @@ export default function ChatsScreen() {
           />
         }
       />
+      <ProtocolBanner />
       <View className="px-4 py-2">
         <PaletteButton />
       </View>

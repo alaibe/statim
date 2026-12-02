@@ -17,6 +17,7 @@ import { SettingsScreen } from "@/features/settings/settings-screen";
 import { openExternal } from "@/lib/open-url";
 import { protocolById } from "@/protocols";
 import type { MatrixCapabilities } from "@/protocols/matrix/provisioning";
+import { accountRuntime } from "@/runtime";
 
 export default function ProtocolConfigScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -78,7 +79,12 @@ function ProtocolSettings({ descriptor }: { descriptor: ProtocolDescriptor }) {
           ) : null}
 
           {connection.error ? (
-            <Notice tone="danger" message="The last connection failed." detail={connection.error} />
+            <Notice
+              tone="danger"
+              message="The last connection failed."
+              detail={connection.error}
+              action={{ label: "Try again", onPress: () => accountRuntime.retryProtocol(descriptor.id) }}
+            />
           ) : null}
 
           {connection.login ? (

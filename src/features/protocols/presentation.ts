@@ -55,6 +55,36 @@ export function protocolsNeedAttention(protocols: Partial<Record<ProtocolId, Pro
   });
 }
 
+export interface ProtocolTrouble {
+  tone: "warning" | "danger";
+  message: string;
+  action: string;
+  /** The protocol's page, or null for the list of every protocol. */
+  page: ProtocolId | null;
+}
+
+const listed = (labels: string[]) => `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}`;
+
+/** What the banner says while a protocol waits for a sign-in or fails to connect. */
+export function protocolTrouble(protocols: Partial<Record<ProtocolId, ProtocolConnection>>): ProtocolTrouble | null {
+  const troubled = connectableProtocols().flatMap((descriptor) => {
+    const connection = connectionFor(protocols, descriptor.id);
+    if (connection.login) return [{ descriptor, failed: false }];
+    return connection.status === "error" ? [{ descriptor, failed: true }] : [];
+  });
+  const [first] = troubled;
+  if (!first) return null;
+  const tone = troubled.some((entry) => entry.failed) ? "danger" : "warning";
+  if (troubled.length > 1) {
+    const labels = troubled.map((entry) => entry.descriptor.label);
+    return { tone, message: `${listed(labels)} need attention.`, action: "Settings", page: null };
+  }
+  const { descriptor, failed } = first;
+  return failed
+    ? { tone, message: `Couldn’t connect to ${descriptor.label}.`, action: "Details", page: descriptor.id }
+    : { tone, message: `${descriptor.label} is waiting for you to sign in.`, action: "Sign in", page: descriptor.id };
+}
+
 export function protocolSubtitle(protocol: ProtocolId): string {
   if (protocol === LOCAL_PROTOCOL) return "On this device only";
 

@@ -202,7 +202,7 @@
     },
     {
       "name": "protocols_sync",
-      "description": "Fetch what is new from every protocol, or one.",
+      "description": "Fetch what is new from every protocol, or one, and connect again those that failed.",
       "inputSchema": {
         "type": "object",
         "properties": {

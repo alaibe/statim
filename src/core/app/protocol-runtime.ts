@@ -233,6 +233,13 @@ export class ProtocolRuntime {
     this.retries.set(protocolId, { timer, lost });
   }
 
+  retryNow(protocolId: ProtocolId): void {
+    const retry = this.retries.get(protocolId);
+    if (!retry) return;
+    this.cancelRetry(protocolId);
+    this.recover(protocolId, retry.lost);
+  }
+
   private cancelRetry(protocolId: ProtocolId): void {
     const retry = this.retries.get(protocolId);
     if (retry) clearTimeout(retry.timer);

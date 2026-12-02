@@ -21,7 +21,7 @@ Protocols
   protocols config   Show or change a protocol’s settings; secret fields are prompted for
   protocols login    Sign in to a protocol that asks for a phone number, code or password. At a terminal it prompts; otherwise give one answer at a time and it prints the next step
   protocols logout   Sign out of a protocol
-  protocols sync     Fetch what is new from every protocol, or one
+  protocols sync     Fetch what is new from every protocol, or one, and connect again those that failed
   devices            List the XMTP installations of this account
   devices revoke     Revoke XMTP installations other than this one
 

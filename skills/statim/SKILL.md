@@ -196,7 +196,7 @@ Waits for the person at the app to approve it.
 
 `statim protocols sync [protocol]`
 
-Fetch what is new from every protocol, or one.
+Fetch what is new from every protocol, or one, and connect again those that failed.
 
 - `protocol`: Protocol id
 

@@ -157,7 +157,7 @@ export const COMMANDS = [
   {
     path: "protocols sync",
     group: "Protocols",
-    summary: "Fetch what is new from every protocol, or one",
+    summary: "Fetch what is new from every protocol, or one, and connect again those that failed",
     args: [{ name: "protocol", description: "Protocol id", optional: true }],
   },
   {
