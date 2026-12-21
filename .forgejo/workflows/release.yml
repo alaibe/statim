@@ -13,6 +13,7 @@ env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
   RELEASES_REPOSITORY: alaibe/statim
+  SENTRY_CLI_VERSION: 3.8.4
   # gh talks to GitHub, not to the Forgejo the job runs for.
   GH_HOST: github.com
   GH_VERSION: 2.104.0
@@ -171,6 +172,20 @@ jobs:
           [ "$found" = "$VERSION" ] || { echo "the app says $found, expected $VERSION" >&2; exit 1; }
           echo "APP=$APP" >> "$GITHUB_ENV"
 
+      # GlitchTip on errors.laibe.cc reads a report's stack with these; a release goes out without them too.
+      - name: Upload the source maps
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.GLITCHTIP_TOKEN }}
+          SENTRY_URL: https://errors.laibe.cc
+          SENTRY_ORG: laibe
+          SENTRY_PROJECT: statim
+          SENTRY_DISABLE_UPDATE_CHECK: true
+        run: |
+          npx --yes "@sentry/cli@$SENTRY_CLI_VERSION" sourcemaps upload --release "statim@$VERSION" \
+            --url-prefix app:/// --no-rewrite source-maps
+
       - name: Signing keychain
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
@@ -315,6 +330,20 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: 1
         run: npx tauri build --config src-tauri/tauri.release.conf.json -- --locked
 
+      # GlitchTip on errors.laibe.cc reads a report's stack with these; a release goes out without them too.
+      - name: Upload the source maps
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.GLITCHTIP_TOKEN }}
+          SENTRY_URL: https://errors.laibe.cc
+          SENTRY_ORG: laibe
+          SENTRY_PROJECT: statim
+          SENTRY_DISABLE_UPDATE_CHECK: true
+        run: |
+          npx --yes "@sentry/cli@$SENTRY_CLI_VERSION" sourcemaps upload --release "statim@$VERSION" \
+            --url-prefix app:/// --no-rewrite source-maps
+
       - name: Attach to the release
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
@@ -376,6 +405,20 @@ jobs:
           Remove-Item -Recurse -Force "$env:CARGO_TARGET_DIR\release\bundle" -ErrorAction SilentlyContinue
           npx tauri build --config src-tauri/tauri.release.conf.json --config "$env:RUNNER_TEMP\local-tools.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # GlitchTip on errors.laibe.cc reads a report's stack with these; a release goes out without them too.
+      - name: Upload the source maps
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.GLITCHTIP_TOKEN }}
+          SENTRY_URL: https://errors.laibe.cc
+          SENTRY_ORG: laibe
+          SENTRY_PROJECT: statim
+          SENTRY_DISABLE_UPDATE_CHECK: true
+        run: |
+          npx --yes "@sentry/cli@$SENTRY_CLI_VERSION" sourcemaps upload --release "statim@$VERSION" \
+            --url-prefix app:/// --no-rewrite source-maps
 
       - name: Attach to the release
         env:

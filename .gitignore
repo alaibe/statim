@@ -2,6 +2,7 @@ node_modules/
 
 .expo/
 dist/
+source-maps/
 expo-env.d.ts
 
 .kotlin/

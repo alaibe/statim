@@ -7,7 +7,7 @@
     "frontendDist": "../dist",
     "devUrl": "http://localhost:8082",
     "beforeDevCommand": "npx expo start --port 8082 --scheme statim",
-    "beforeBuildCommand": "npx expo export --platform web"
+    "beforeBuildCommand": "npx expo export --platform web --source-maps external && node scripts/source-maps.mjs"
   },
   "app": {
     "windows": [
