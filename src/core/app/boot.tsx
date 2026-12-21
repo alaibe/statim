@@ -5,8 +5,8 @@ import { useAccountStore } from "../account/account-store";
 import { useLockStore } from "../account/lock-store";
 import { registerHardwareVendors } from "../account/vendors";
 import { handleTrezorCallback, isTrezorCallback } from "../account/vendors/trezor";
+import { reportError } from "../error-reports/error-reports";
 import { usePluginHost } from "../plugins/host";
-import { reportError } from "./report-error";
 import { useOnReturnFromBackground } from "./use-return-from-background";
 
 registerHardwareVendors();

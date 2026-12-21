@@ -4,7 +4,7 @@ import { View } from "react-native";
 import { useAccountStore } from "@/core/account/account-store";
 import { useLockStore } from "@/core/account/lock-store";
 import { PIN_LENGTH } from "@/core/account/pin";
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 import { Button, LitPoint, Notice, PinDots, PinPad, Section, SettingsRow, Text, toast } from "@/design";
 import {
   advancePinFlow,

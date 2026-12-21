@@ -23,7 +23,7 @@ jest.mock("@/design", () => ({
   useInertOutside: () => {},
   useThemeColors: () => ({}),
 }));
-jest.mock("@/core/app/report-error", () => ({ reportError: jest.fn() }));
+jest.mock("@/core/error-reports/error-reports", () => ({ reportError: jest.fn() }));
 jest.mock("@/core/app/erase-account", () => ({ eraseEverything: jest.fn(async () => {}) }));
 jest.mock("@/core/account/key-protection", () => ({ isKeyProtectionEnabled: jest.fn() }));
 jest.mock("@/core/account/biometrics", () => ({

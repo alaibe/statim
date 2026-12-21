@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 
 import { useAppearanceStore } from "@/core/app/appearance";
+import { errorReports } from "@/core/error-reports/error-reports";
 import { usage } from "@/core/usage/usage";
 import { SECTION_GAP, Section, SettingsRow } from "@/design";
 import { SettingsScreen } from "@/features/settings/settings-screen";
@@ -14,8 +15,13 @@ export default function PrivacyScreen() {
   const linkPreviews = useAppearanceStore((s) => s.linkPreviews);
   const setLinkPreviews = useAppearanceStore((s) => s.setLinkPreviews);
   const [usageStatistics, setUsageStatisticsShown] = useState<boolean | null>(null);
+  const [sendsErrors, setSendsErrorsShown] = useState<boolean | null>(null);
 
   useEffect(() => {
+    errorReports
+      .isEnabled()
+      .then(setSendsErrorsShown)
+      .catch(() => {});
     usage
       .isEnabled()
       .then(setUsageStatisticsShown)
@@ -25,6 +31,11 @@ export default function PrivacyScreen() {
   async function toggleUsageStatistics(next: boolean) {
     setUsageStatisticsShown(next);
     await usage.setEnabled(next).catch(() => setUsageStatisticsShown(!next));
+  }
+
+  async function toggleErrorReports(next: boolean) {
+    setSendsErrorsShown(next);
+    await errorReports.setEnabled(next).catch(() => setSendsErrorsShown(!next));
   }
 
   return (
@@ -61,7 +72,7 @@ export default function PrivacyScreen() {
       </View>
 
       <View style={{ marginBottom: SECTION_GAP }}>
-        <Section label="Usage statistics">
+        <Section label="Usage statistics and errors">
           <SettingsRow
             testID="usage-statistics"
             label="Share anonymous usage statistics"
@@ -71,6 +82,17 @@ export default function PrivacyScreen() {
               usageStatistics === null
                 ? undefined
                 : { value: usageStatistics, onValueChange: (next) => void toggleUsageStatistics(next) }
+            }
+          />
+          <SettingsRow
+            testID="error-reports"
+            label="Send anonymous error reports"
+            description="When Statim hits an error, sends the error's type and its place in Statim's code, Statim's version, and your system's name, version and processor type to errors.laibe.cc. Never the error's message, nor anything you write or read. On by default."
+            icon="circle-alert"
+            toggle={
+              sendsErrors === null
+                ? undefined
+                : { value: sendsErrors, onValueChange: (next) => void toggleErrorReports(next) }
             }
           />
         </Section>

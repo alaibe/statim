@@ -35,7 +35,8 @@ https://docs.expo.dev/versions/v57.0.0/ before writing Expo, Expo Router or Reac
 - `.web.ts(x)` is the desktop app, never a browser build, and each platform file needs a non-platform neighbour.
 - `index.js` loads `src/polyfills` before Expo Router: viem and WalletConnect capture `globalThis.crypto` as they evaluate.
 - Protocols live in `src/protocols/<name>/` behind `ChatSession`; persistence lives in `src/storage`.
-- `src/core/usage/tracker.ts`, `use-usage.ts` and `usage-vectors.json` are byte-for-byte copies of Kestrel's and Grenier's: change all three repositories together.
+- `src/core/usage/tracker.ts`, `use-usage.ts` and `usage-vectors.json` are byte-for-byte copies of Kestrel's and Grenier's: change all three repositories together. So are `src/core/error-reports/describe.ts` and `watch.ts`, and the core of `src-tauri/src/error_reports.rs`, up to its shell, follows theirs.
+- An error report holds only what `src/core/error-reports/event.ts` and `src-tauri/src/error_reports.rs` list, the same fields in both, and never an error's message.
 - When a change alters how the app is used or what it sends, update the guide or privacy policy in the laibe repository (`content/statim/`).
 
 ## Design

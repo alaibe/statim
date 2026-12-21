@@ -1,11 +1,10 @@
 import { FlashList, type FlashListRef, type ListRenderItemInfo } from "@shopify/flash-list";
-import { useObserve } from "expo-observe";
 import { useIsFocused, useRouter } from "expo-router";
 import { useDeferredValue, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { RefreshControl, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { useAiConfig } from "@/core/ai/use-config";
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 import { type ChatPrefs, type ChatPrefsMap, prefsFor } from "@/core/messaging/chat-prefs";
 import { useChatStore } from "@/core/messaging/chat-store";
 import {
@@ -53,14 +52,7 @@ export function ChatList({ query, selectedId }: ChatListProps) {
   const [visibleIds, setVisibleIds] = useState<ReadonlySet<string>>(NO_IDS);
 
   const baseChats = useChatStore((s) => s.chats);
-  const status = useChatStore((s) => s.status);
 
-  const { markInteractive } = useObserve();
-  useEffect(() => {
-    if (baseChats.length > 0 || status === "ready" || status === "error") {
-      markInteractive();
-    }
-  }, [baseChats.length, status, markInteractive]);
   const syncing = useChatStore((s) => s.syncing);
   const sync = useChatStore((s) => s.sync);
   const readAt = useChatStore((s) => s.readAt);

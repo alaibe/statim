@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { sameValue } from "@/lib/same-value";
 import type { AccountStorage } from "@/storage/account";
 import { useAppearanceStore } from "../app/appearance";
-import { reportError } from "../app/report-error";
+import { reportError } from "../error-reports/error-reports";
 import { errorMessage, NotConnectedError } from "../errors";
 import { persistLocalAttachment } from "./attachments";
 import { type Bot, botChatId, botIdFromChat, isLocalChat, SAVED_LOCAL_ID, toContent } from "./bots";

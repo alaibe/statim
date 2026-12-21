@@ -2,7 +2,6 @@ import { Notice, Splash, type ThemeColors, ToastHost, toast, useThemeColors } fr
 import "@/global.css";
 
 import { useFonts } from "expo-font";
-import { Observe, type ObserveErrorBoundaryFallbackProps, ObserveRoot, useObserve } from "expo-observe";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme as nativewindColorScheme } from "nativewind";
@@ -14,6 +13,8 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useAppearanceStore } from "@/core/app/appearance";
 import { useAppBoot, useAppLock, useDeepLinkRouter } from "@/core/app/boot";
 import { useMessageNotifications } from "@/core/app/use-notifications";
+import { CrashBoundary } from "@/core/error-reports/crash-boundary";
+import { startErrorReports } from "@/core/error-reports/error-reports";
 import { type HostUi, PluginProvider, usePluginHost } from "@/core/plugins/host";
 import { UsageStatistics } from "@/core/usage/usage-statistics";
 import { FONTS } from "@/design/fonts";
@@ -28,11 +29,7 @@ import { DIALOG_ROUTES } from "@/features/navigation/routes";
 import { stackScreenOptions } from "@/features/navigation/stack-options";
 import { ALL_PLUGINS, DEFAULT_ENABLED_PLUGINS } from "@/plugins";
 
-Observe.configure({
-  integrations: {
-    "expo-router": { filteredParams: ["id"] },
-  },
-});
+startErrorReports();
 
 const HOST_UI: HostUi = {
   notify: (message, tone = "info") => toast[tone](message),
@@ -91,7 +88,7 @@ function ThemedNavigation({ children }: { children: React.ReactNode }) {
 }
 
 /** An error is never an empty state: it says what happened and the way out, inline, with its tag. */
-function Crashed({ resetError }: ObserveErrorBoundaryFallbackProps) {
+function Crashed({ onRetry }: { onRetry: () => void }) {
   const colors = useThemeColors();
   return (
     <View style={{ flex: 1, justifyContent: "center", padding: 16, backgroundColor: colors.bg }}>
@@ -99,7 +96,7 @@ function Crashed({ resetError }: ObserveErrorBoundaryFallbackProps) {
         tone="danger"
         message="This screen hit an error it couldn’t recover from."
         detail="Your account and messages are not affected. Try again, or restart Statim."
-        action={{ label: "Try again", onPress: resetError }}
+        action={{ label: "Try again", onPress: onRetry }}
       />
     </View>
   );
@@ -107,9 +104,9 @@ function Crashed({ resetError }: ObserveErrorBoundaryFallbackProps) {
 
 export default function Root() {
   return (
-    <ObserveRoot errorBoundaryFallback={(props) => <Crashed {...props} />}>
+    <CrashBoundary fallback={(retry) => <Crashed onRetry={retry} />}>
       <RootLayout />
-    </ObserveRoot>
+    </CrashBoundary>
   );
 }
 
@@ -146,11 +143,6 @@ function AppShell() {
 
   const lockStatus = useAppLock();
   const colors = useThemeColors();
-
-  const { markInteractive } = useObserve();
-  useEffect(() => {
-    if (lockStatus === "open") markInteractive();
-  }, [lockStatus, markInteractive]);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>

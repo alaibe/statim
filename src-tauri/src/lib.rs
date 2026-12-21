@@ -7,6 +7,7 @@ pub mod cli;
 mod clipboard;
 mod contacts;
 mod db;
+mod error_reports;
 mod homeserver;
 mod ledger;
 mod matrix;
@@ -157,6 +158,8 @@ pub fn run() {
             vault::vault_set,
             vault::vault_delete,
             usage::usage_post,
+            error_reports::error_report,
+            error_reports::error_reports_allow,
             ledger::ledger_list,
             ledger::ledger_open,
             ledger::ledger_exchange,
@@ -247,6 +250,12 @@ pub fn run() {
             }
         })
         .setup(|app| {
+            let reports = std::sync::Arc::new(error_reports::ErrorReports::new(
+                !cfg!(debug_assertions),
+                app.package_info().version.to_string(),
+            ));
+            error_reports::watch_panics(reports.clone());
+            app.manage(reports);
             if cfg!(debug_assertions) {
                 app.handle().plugin(
                     tauri_plugin_log::Builder::default()

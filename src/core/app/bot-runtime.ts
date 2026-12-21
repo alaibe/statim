@@ -1,7 +1,7 @@
+import { reportError } from "../error-reports/error-reports";
 import { type Bot, type BotContext, botChatId, toContent } from "../messaging/bots";
 import { useChatStore } from "../messaging/chat-store";
 import type { MessageId } from "../messaging/types";
-import { reportError } from "./report-error";
 
 interface RunningBot {
   stopped: boolean;

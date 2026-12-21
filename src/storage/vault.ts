@@ -14,6 +14,7 @@ export const VaultKey = {
   pin: "security.pin",
   pinAttempts: "security.pinAttempts",
   usageStore: "usage.store",
+  errorReports: "errors.store",
 } as const;
 
 type VaultKeyName = (typeof VaultKey)[keyof typeof VaultKey] | AccountScopedKey;

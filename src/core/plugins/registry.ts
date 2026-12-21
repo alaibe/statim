@@ -1,5 +1,5 @@
 /** `showIn` and ownership gate before de-duplication, so each protocol can have its own `/balance`. */
-import { reportError } from "../app/report-error";
+import { reportError } from "../error-reports/error-reports";
 import { type Bot, botChatId } from "../messaging/bots";
 import { supports } from "../messaging/capability";
 import { type ChatScope, inScope } from "../messaging/chat-scope";

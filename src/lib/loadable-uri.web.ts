@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 import { PLATFORM_NAME } from "@/lib/platform-name";
 
 /** On Linux an `asset://` file loads from a blob; null until it has loaded. */

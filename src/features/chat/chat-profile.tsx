@@ -2,7 +2,7 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { type ReactNode, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { shortAddress } from "@/core/account/keyring";
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 import { errorMessage } from "@/core/errors";
 import { prefsFor } from "@/core/messaging/chat-prefs";
 import { selfIdFor, useChatStore } from "@/core/messaging/chat-store";

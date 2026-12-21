@@ -4,6 +4,7 @@ import { eraseAccountStorage } from "@/storage/erase";
 import type { AccountRecord } from "../account/accounts";
 import type { Keyring } from "../account/keyring";
 import { clearDecisions } from "../ai/chat-assistance";
+import { reportError } from "../error-reports/error-reports";
 import { eraseHomeserver } from "../homeserver";
 import { SAVED_MESSAGES } from "../messaging/bots";
 import { ChatCache } from "../messaging/chat-cache";
@@ -25,7 +26,6 @@ import type { Plugin, PluginContext, PluginId, PluginLease } from "../plugins/ty
 import { useAppearanceStore } from "./appearance";
 import { BotRuntime } from "./bot-runtime";
 import { ProtocolRuntime, type SessionFactory } from "./protocol-runtime";
-import { reportError } from "./report-error";
 
 const BOTS_WAIT_MS = 15_000;
 

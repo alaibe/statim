@@ -1,11 +1,15 @@
 # Statim
 
 An encrypted messenger whose account is a key you hold: twelve words generated
-on the device, with no sign-up, phone number or server of ours. XMTP, Nostr,
-Status, Telegram and Matrix chats share one list, and the same phrase is an
+on the device, with no sign-up or phone number, and no server of ours between
+you and your chats. XMTP, Nostr, Status, Telegram and Matrix chats share one list, and the same phrase is an
 Ethereum, Bitcoin and Solana wallet. It runs on iOS, Android, macOS, Windows
 and Linux from one Expo codebase; the desktop app is its web export in a Tauri
 window.
+
+Released builds send the developer anonymous usage statistics and error reports,
+never anything you write or read; Settings → Privacy turns each off. The
+privacy policy lists it all.
 
 [User guide](https://statim.laibe.cc/) · [Security](SECURITY.md) ·
 [Privacy](https://statim.laibe.cc/privacy) · [Disclaimer](https://statim.laibe.cc/disclaimer)

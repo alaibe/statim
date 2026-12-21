@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { reportError } from "../app/report-error";
+import { reportError } from "../error-reports/error-reports";
 import type { PromptOutcome } from "./biometric-prompt";
 import { authenticate, type LockSetup, readLockSetup, setLockEnabled, unlockMethod } from "./lock";
 import { checkPin, deletePin, type PinCheck, savePin } from "./pin";

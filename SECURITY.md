@@ -125,6 +125,10 @@ where it matters:
   route and never by chat or address, with the app version and the system,
   under an id that changes every month. On by default in release builds, with
   a switch under Settings → Privacy.
+- **Error reports go to the developer** at errors.laibe.cc: an error's class
+  and its place in the code, with the app version and the system, never its
+  message or an id. On by default in release builds, with a switch under
+  Settings → Privacy.
 - **Blockchain reads go to an endpoint** that then knows which addresses you
   look at. `/rpc` points a chain at one you run instead.
 - Android has not been security-reviewed. The key storage, database and

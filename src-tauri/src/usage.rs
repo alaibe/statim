@@ -41,15 +41,15 @@ impl Os {
 }
 
 /// reqwest's `rustls` feature brings its own crypto provider, so none is installed here.
-fn client(agent: &str) -> reqwest::Result<reqwest::Client> {
+pub fn client(agent: &str, timeout_seconds: u64) -> reqwest::Result<reqwest::Client> {
     reqwest::Client::builder()
         .user_agent(agent)
-        .timeout(Duration::from_secs(TIMEOUT_SECONDS))
+        .timeout(Duration::from_secs(timeout_seconds))
         .build()
 }
 
 async fn post(endpoint: &str, agent: &str, body: &Value) -> reqwest::Result<()> {
-    client(agent)?.post(endpoint).json(body).send().await?;
+    client(agent, TIMEOUT_SECONDS)?.post(endpoint).json(body).send().await?;
     Ok(())
 }
 

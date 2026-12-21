@@ -1,7 +1,7 @@
 import { File } from "expo-file-system";
 import type { SharePayload } from "expo-sharing";
 
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 import { basenameOf } from "@/core/messaging/media-store";
 import type { MessageContent } from "@/core/messaging/types";
 

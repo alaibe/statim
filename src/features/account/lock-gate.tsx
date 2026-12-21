@@ -8,8 +8,8 @@ import { type LockSetup, unlockMethod } from "@/core/account/lock";
 import { useLockStore } from "@/core/account/lock-store";
 import { PIN_LENGTH, pinLockedUntil } from "@/core/account/pin";
 import { eraseEverything } from "@/core/app/erase-account";
-import { reportError } from "@/core/app/report-error";
 import { useOnReturnFromBackground } from "@/core/app/use-return-from-background";
+import { reportError } from "@/core/error-reports/error-reports";
 import {
   Button,
   Icon,

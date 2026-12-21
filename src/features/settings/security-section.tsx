@@ -3,7 +3,7 @@ import { useAccountStore } from "@/core/account/account-store";
 import { type BiometricCapability, biometricCapability } from "@/core/account/biometrics";
 import { disableKeyProtection, enableKeyProtection, isKeyProtectionEnabled } from "@/core/account/key-protection";
 import { useLockStore } from "@/core/account/lock-store";
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 import { ConfirmDialog, SettingsRow, toast } from "@/design";
 import { openTab } from "@/features/navigation/open";
 import { PageLink, SettingsGroup } from "@/features/settings/settings-group";

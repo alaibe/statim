@@ -1,6 +1,6 @@
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { View } from "react-native";
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 import { formatDuration } from "@/core/messaging/preview";
 import { Icon, Pressable, Radius, Text, useThemeColors } from "@/design";
 import { useLoadableUri } from "@/lib/loadable-uri";

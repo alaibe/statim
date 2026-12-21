@@ -1,6 +1,5 @@
-import { useObserve } from "expo-observe";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 import { useChatStore } from "@/core/messaging/chat-store";
 import type { ChatSession } from "@/core/messaging/protocol";
 import { newReplyCounts, threadReadAt } from "@/core/messaging/thread-reads";
@@ -21,7 +20,6 @@ export function useChatTimeline(
 ) {
   const accountId = useChatStore((s) => s.accountId);
   const chat = useChatStore((s) => s.chats.find((c) => c.id === id));
-  const listed = chat !== undefined;
   const allMessages = useChatStore((s) => s.messages[id]) ?? NO_MESSAGES;
   const messageHistory = useChatStore((s) => s.messageHistory[id]);
   const loadMessages = useChatStore((s) => s.loadMessages);
@@ -57,11 +55,6 @@ export function useChatTimeline(
   useEffect(() => {
     if (thread && threadUnread) markThreadRead(id, thread).catch(reportError);
   }, [id, thread, threadUnread, markThreadRead]);
-
-  const { markInteractive } = useObserve();
-  useEffect(() => {
-    if (messages.length > 0 || listed) markInteractive();
-  }, [messages.length, listed, markInteractive]);
 
   useEffect(() => {
     if (id && accountId && !thread) void loadMessages(id);

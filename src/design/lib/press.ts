@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 
 export type PressHandler = () => void | Promise<unknown>;
 

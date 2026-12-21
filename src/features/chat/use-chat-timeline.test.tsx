@@ -8,8 +8,6 @@ import type { ChatMessage } from "@/core/messaging/types";
 import { MARKED_UNREAD } from "@/core/messaging/unread";
 import { useChatTimeline } from "./use-chat-timeline";
 
-jest.mock("expo-observe", () => ({ useObserve: () => ({ markInteractive: () => {} }) }));
-
 beforeEach(() => useChatStore.setState(useChatStore.getInitialState(), true));
 
 const message = (id: string, threadRoot?: string): ChatMessage => ({

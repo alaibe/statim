@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { View } from "react-native";
 import { activeAccount, useAccountStore } from "@/core/account/account-store";
 import { shortAddress } from "@/core/account/keyring";
-import { reportError } from "@/core/app/report-error";
+import { reportError } from "@/core/error-reports/error-reports";
 import { useChatStore } from "@/core/messaging/chat-store";
 import { Avatar, IconButton, Tag, Text } from "@/design";
 import { cachedEnsName, lookupName } from "@/lib/evm/ens";

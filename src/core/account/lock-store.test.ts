@@ -1,13 +1,13 @@
 import * as LocalAuthentication from "expo-local-authentication";
 import * as SecureStore from "expo-secure-store";
 import { VaultKey } from "@/storage/vault";
-import { reportError } from "../app/report-error";
+import { reportError } from "../error-reports/error-reports";
 import * as lock from "./lock";
 import { isLockEnabled, setLockEnabled } from "./lock";
 import { useLockStore } from "./lock-store";
 import { savePin } from "./pin";
 
-jest.mock("../app/report-error", () => ({ reportError: jest.fn() }));
+jest.mock("../error-reports/error-reports", () => ({ reportError: jest.fn() }));
 
 const authenticateAsync = LocalAuthentication.authenticateAsync as jest.MockedFunction<
   typeof LocalAuthentication.authenticateAsync
