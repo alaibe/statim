@@ -62,6 +62,11 @@ while the device is locked. Key protection moves the phrase into a second
 keychain service with `requireAuthentication`, so Face ID or the passcode is
 needed before the phrase or a signature is used.
 
+One key is an exception, and exists only if you turn on notifications from your
+computer. It opens the notes the computer leaves in iCloud for those. The phone
+may be locked when one arrives, so the key is readable from the first unlock
+after a restart.
+
 **Keys are separated by purpose.** These are distinct entries, derived and stored
 per account:
 
@@ -73,7 +78,8 @@ per account:
 
 Compromising one does not hand over the others.
 
-Everything stored is encrypted. One SQLCipher database per account for
+Messages are stored encrypted, but downloaded pictures and files are not: they
+rely on the device's own disk encryption. One SQLCipher database per account for
 conversations and messages; XMTP, TDLib and matrix-rust-sdk keep their own
 encrypted stores beside it. Erasing an account deletes the databases, the media
 directories and the protocol stores before the keys.
@@ -89,8 +95,10 @@ never reaches the phone.
 
 Plugins are capability-scoped. A plugin declares its permissions in its
 manifest, the person sees that list before enabling it, and the host revokes its
-context on disable. Plugins ship off; a fresh install makes no network request
-for any of them.
+context on disable.
+
+Two plugins are on from the start: the assistant, and names and addresses.
+Neither uses the network until you run one of its commands. All others ship off.
 
 **On the desktop**, secrets live in a single AES-256-GCM file whose key is in
 the OS credential store. Debug builds keep that key in a user-only file instead,
@@ -122,8 +130,7 @@ So whoever holds the EAS account can put code in front of the wallet and the
 recovery phrase. That makes the account as sensitive as a signing certificate.
 
 Plain web is not a supported target. The web export exists to run inside the
-Tauri window. Opened in a browser it falls back to `localStorage` for secrets,
-and the welcome screen says so.
+Tauri window, which stores its secrets. Opened in a browser, it can't store any.
 
 ## Known limitations
 
