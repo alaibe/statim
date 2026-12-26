@@ -218,7 +218,7 @@ jobs:
           STAGE="$WORK/dmg"
           mkdir -p "$STAGE" && cp -R "$APP" "$STAGE/" && ln -s /Applications "$STAGE/Applications"
           DMG="$WORK/Statim-$VERSION.dmg"
-          hdiutil create -volname Statim -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+          hdiutil create -volname Statim -srcfolder "$STAGE" -ov -format ULMO "$DMG"
           codesign --force --sign "${{ secrets.APPLE_SIGNING_IDENTITY }}" --keychain "$KEYCHAIN" --timestamp "$DMG"
           echo "DMG=$DMG" >> "$GITHUB_ENV"
           if [ "$NOTARIZE" != true ]; then
