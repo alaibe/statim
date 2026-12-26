@@ -95,6 +95,7 @@ desktop() {
         relink macos-arm64_x86_64 "$dest/$lib" "@rpath/$lib" \
             "td_json_client_create td_json_client_send td_json_client_receive td_json_client_execute td_json_client_destroy" \
             clang++ -arch arm64 -arch x86_64 -mmacosx-version-min=15.0
+        strip -x "$dest/$lib"
         codesign --force --sign - "$dest/$lib"
     fi
     echo "$VERSION" >"$dest/libtdjson.version"
