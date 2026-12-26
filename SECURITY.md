@@ -7,10 +7,15 @@ Use GitHub's private vulnerability reporting on
 Do not open a public issue, and do not post a proof of concept anywhere public
 until there is a fix.
 
-Include what an attacker gains, the steps to reproduce it, and which build you
-saw it on. Expect a first reply within a week. This is a single-maintainer
-project with no bug bounty; what it can offer is that the report is taken
-seriously and credited in the advisory unless you would rather it were not.
+Include:
+
+- what an attacker gains
+- the steps to reproduce it
+- the build you saw it on
+
+Expect a first reply within a week. One person maintains Statim, with no bug
+bounty. Your report is taken seriously, and credited in the advisory unless you
+would rather it were not.
 
 ## What is in scope
 
@@ -28,24 +33,27 @@ Anything in this repository, and the way it uses its dependencies:
 
 ## What is not
 
-The networks themselves. XMTP, Nostr, Status, Telegram, Matrix, LI.FI, the
-blockchain endpoints and any bridge a homeserver runs have their own reporting
-channels. In scope here is this app trusting one of them more than it should,
-or describing its guarantees inaccurately in the interface.
+**The networks themselves.** These have their own reporting channels:
 
-A bot, a dapp or a homeserver behaving badly. Nobody vets bots, and one sees
-everything you send it. A bot's buttons carry command strings and dispatch
-through the same path as typing, so a button labelled "send 10 ETH" still opens
-the ordinary confirmation. A button that skips that confirmation is a real
-finding.
+- XMTP, Nostr, Status, Telegram, Matrix and LI.FI
+- the blockchain endpoints
+- any bridge a homeserver runs
+
+In scope is this app trusting one of them more than it should, or describing its
+guarantees wrongly in the interface.
+
+**A bot, a dapp or a homeserver behaving badly.** Nobody vets bots, and one sees
+everything you send it. A bot's button runs its command as if you had typed it,
+so a button labelled "send 10 ETH" still opens the ordinary confirmation. A
+button that skips that confirmation is a real finding.
 
 ## The design, in short
 
-The account is the phrase. Twelve BIP-39 words generated on the device by
-viem. Every key follows from it: the messaging keys on XMTP, Nostr and
-Status, and the Ethereum, Bitcoin and Solana addresses. There is no server-side
-account, so there is nothing to reset, nothing to take over, and no recovery if
-the phrase is lost.
+**The account is the phrase.** It is twelve BIP-39 words, generated on the device
+by viem. Every key follows from it: the messaging keys on XMTP, Nostr and
+Status, and the Ethereum, Bitcoin and Solana addresses. There is no account on a
+server, so there is nothing to reset or take over. A lost phrase cannot be
+recovered.
 
 Secrets never leave the keychain. Recovery phrases, database keys,
 credentials and protocol session tokens go to `expo-secure-store` as
@@ -54,10 +62,16 @@ while the device is locked. Key protection moves the phrase into a second
 keychain service with `requireAuthentication`, so Face ID or the passcode is
 needed before the phrase or a signature is used.
 
-Keys are separated by purpose. The phrase, the app's database key, XMTP's
-database key, TDLib's database key and matrix-rust-sdk's store passphrase are
-distinct entries, derived and stored per account. Compromising one does not
-hand over the others.
+**Keys are separated by purpose.** These are distinct entries, derived and stored
+per account:
+
+- the phrase
+- the app's database key
+- XMTP's database key
+- TDLib's database key
+- matrix-rust-sdk's store passphrase
+
+Compromising one does not hand over the others.
 
 Everything stored is encrypted. One SQLCipher database per account for
 conversations and messages; XMTP, TDLib and matrix-rust-sdk keep their own
@@ -65,10 +79,10 @@ encrypted stores beside it. Erasing an account deletes the databases, the media
 directories and the protocol stores before the keys, and signs out of Telegram
 and Matrix on the way.
 
-Signing is explicit. Sends, swaps, approvals and WalletConnect requests go
-through a review screen that shows what will be signed, and nothing is signed
-before you confirm. Hardware accounts confirm on the device, and the key never
-reaches the phone.
+**Signing is explicit.** A review screen shows what will be signed, and nothing
+is signed before you confirm. It covers sends, swaps, approvals and
+WalletConnect requests. Hardware accounts confirm on the device, and the key
+never reaches the phone.
 
 Plugins are capability-scoped. A plugin declares its permissions in its
 manifest, the person sees that list before enabling it, and the host revokes its
@@ -77,25 +91,32 @@ for any of them.
 
 **On the desktop**, secrets live in a single AES-256-GCM file whose key is in
 the OS credential store. Debug builds keep that key in a user-only file instead,
-so unsigned rebuilds do not prompt on every launch. That also makes a debug
-build the wrong place to keep a real account.
+so unsigned rebuilds do not prompt on every launch. Do not keep a real account
+in a debug build.
 
-The desktop command line (`statim`) talks to the running app over a
-socket in the app's data directory, readable and writable by your user only
-(a named pipe per user on Windows). It refuses every command until the person
-turns it on under Settings › Command line, off by default. While it is on,
-whatever runs as that user can read and send messages through it without a
-prompt. Signing,
-erasing an account, turning on a plugin, signing out of a network and revoking
-installations bring the app forward and wait for approval there, and the
-recovery phrase is not reachable from it at all.
+**The desktop command line** (`statim`) talks to the running app over a socket in
+the app's data directory, readable and writable by your user only. On Windows it
+is a named pipe per user. It is off by default, and refuses every command until
+you turn it on under Settings › Command line.
 
-Mobile applies JavaScript updates without a store review. A build looks for a
+While it is on, whatever runs as your user can read and send messages through it
+without a prompt. These bring the app forward and wait for approval there:
+
+- signing
+- erasing an account
+- turning on a plugin
+- signing out of a network
+- revoking installations
+
+The recovery phrase is not reachable from it at all.
+
+**Mobile applies JavaScript updates** without a store review. A build looks for a
 new bundle at each launch and runs it from the next one. Native code cannot
-arrive that way, and `runtimeVersion` fingerprints the native project, so an
-update only reaches builds it matches. Whoever holds the EAS account can
-therefore put code in front of the wallet and the recovery phrase, which makes
-that account as sensitive as a signing certificate.
+arrive that way. `runtimeVersion` fingerprints the native project, so an update
+only reaches builds it matches.
+
+So whoever holds the EAS account can put code in front of the wallet and the
+recovery phrase. That makes the account as sensitive as a signing certificate.
 
 Plain web is not a supported target. The web export exists to run inside the
 Tauri window. Opened in a browser it falls back to `localStorage` for secrets,
@@ -103,37 +124,35 @@ and the welcome screen says so.
 
 ## Known limitations
 
-These are properties of the design rather than bugs, and the app states each one
-where it matters:
+These come from the design and are not bugs. The app states each one where it
+matters:
 
-- Telegram is not end-to-end encrypted. Telegram holds and can read those
+- **Telegram is not end-to-end encrypted.** Telegram holds and can read those
   chats, as with the official client. Secret Chats are not implemented.
-- **Matrix metadata is visible to the homeserver**, and a bridge decrypts
-  whatever it relays on the machine where it runs.
+- **Matrix metadata is visible to the homeserver.** A bridge decrypts whatever it
+  relays, on the machine where it runs.
 - **Status messages you send have no forward secrecy.** Each one is encrypted
   to the recipient's chat key with a one-off key, as status-go does for a device
   it has no bundle for. Messages Status users send back use their Double
   Ratchet.
-- Relays see routing metadata. Nostr relays learn who receives a sealed
-  message and when, never the sender. Status's nodes, or an nwaku node you
-  run, see which topics a device reads and writes and can withhold messages. XMTP relays see that two inboxes
-  are talking.
+- **Relays see routing metadata:**
+  - Nostr relays learn who receives a sealed message and when, never the sender.
+  - Status's nodes, or an nwaku node you run, see which topics a device reads and
+    writes. They can also withhold messages.
+  - XMTP relays see that two inboxes are talking.
 - **Link previews are fetched by your device**, so the linked site learns your
-  network address as soon as the message arrives. On by default, with a switch
-  under Settings → Privacy.
-- **Usage statistics go to the developer**: which screens are opened, by
-  route and never by chat or address, with the app version and the system,
-  under an id that changes every month. On by default in release builds, with
-  a switch under Settings → Privacy.
+  network address as soon as the message arrives. They are on by default.
+- **Usage statistics go to the developer**: which screens are opened, with the app
+  version and the system. A screen is named by its route, never by chat or
+  address. Their id changes every month. Release builds send them by default.
 - **Error reports go to the developer** at errors.laibe.cc: an error's class
-  and its place in the code, with the app version and the system, never its
-  message or an id. On by default in release builds, with a switch under
-  Settings → Privacy.
+  and its place in the code, with the app version and the system. They never
+  hold its message or an id. Release builds send them by default.
 - **Blockchain reads go to an endpoint** that then knows which addresses you
   look at. `/rpc` points a chain at one you run instead.
-- Android has not been security-reviewed. The key storage, database and
-  erase paths there use the same code, but only iOS and macOS have been gone
-  over.
+- **Android has not been security-reviewed.** The key storage, database and erase
+  paths there use the same code, but only iOS and macOS have been gone over.
 
-The [privacy policy](https://statim.laibe.cc/privacy) is the exhaustive list of what leaves the device and
-to whom.
+Settings → Privacy turns off link previews, usage statistics and error reports.
+
+The [privacy policy](https://statim.laibe.cc/privacy) lists everything that leaves the device, and to whom.
