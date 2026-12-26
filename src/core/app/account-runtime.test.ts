@@ -156,6 +156,61 @@ describe("AccountRuntime", () => {
     expect(useChatStore.getState().accountId).toBeNull();
   });
 
+  describe("erasing the open account", () => {
+    const ERASED = {
+      id: "account-a",
+      label: "A",
+      address: "0x0000000000000000000000000000000000000001",
+      createdAt: 1,
+      kind: "phrase",
+    } as const;
+
+    /** A session that keeps its data in a directory, as Telegram's and Matrix's do. */
+    async function open(signOutForErase: () => Promise<void>) {
+      const steps: string[] = [];
+      const eraseLocalData = jest.fn(async () => void steps.push("files deleted"));
+      const runtime = new AccountRuntime([{ ...PROTOCOLS.find(({ id }) => id === "xmtp")!, eraseLocalData }]);
+      const session = Object.assign(new InMemoryChatSession(), {
+        eraseLocalDatabase: undefined,
+        signOutForErase: () => {
+          steps.push("signing out");
+          return signOutForErase();
+        },
+        disconnect: async () => void steps.push("disconnected"),
+      });
+      await runtime.synchronize(input("account-a", new PluginRegistry(), async () => session as never));
+      expect(useChatStore.getState().sessions.xmtp).toBe(session);
+      return { runtime, steps };
+    }
+
+    it("signs out while connected, then deletes the protocol's files", async () => {
+      const { runtime, steps } = await open(async () => {});
+      await runtime.erase(ERASED);
+      expect(steps).toEqual(["signing out", "disconnected", "files deleted"]);
+    });
+
+    it("goes on when signing out fails", async () => {
+      const { runtime, steps } = await open(async () => {
+        throw new Error("offline");
+      });
+      await runtime.erase(ERASED);
+      expect(steps).toEqual(["signing out", "disconnected", "files deleted"]);
+    });
+
+    it("goes on when signing out gets no answer", async () => {
+      const { runtime, steps } = await open(() => new Promise(() => {}));
+      jest.useFakeTimers({ doNotFake: ["nextTick", "queueMicrotask", "setImmediate"] });
+      try {
+        const erasing = runtime.erase(ERASED);
+        await jest.advanceTimersByTimeAsync(10_000);
+        await erasing;
+      } finally {
+        jest.useRealTimers();
+      }
+      expect(steps).toEqual(["signing out", "disconnected", "files deleted"]);
+    });
+  });
+
   it("rejects callbacks retained by an outgoing account stream", async () => {
     const runtime = new AccountRuntime(PROTOCOLS);
     const session = new InMemoryChatSession();

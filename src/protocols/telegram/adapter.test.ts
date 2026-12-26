@@ -167,17 +167,28 @@ describe("TelegramSession sign-in", () => {
     await flush();
   });
 
-  it("does not restart after disconnect or erase", async () => {
+  it("signs out for an erase, then stays closed", async () => {
+    const { session, apis, td } = await connect();
+    await signIn(td());
+    await session.signOutForErase();
+    expect(td().requests("logOut")).toHaveLength(1);
+
+    td().emit(authState("authorizationStateClosed"));
+    await flush();
+    expect(apis).toHaveLength(1);
+
+    const signedOut = await connect();
+    await signedOut.session.signOutForErase();
+    expect(signedOut.td().requests("logOut")).toHaveLength(0);
+  });
+
+  it("does not restart after disconnect", async () => {
     const { session, apis, td } = await connect();
     await session.disconnect();
     expect(td().closed).toBe(true);
     td().emit(authState("authorizationStateClosed"));
     await flush();
     expect(apis).toHaveLength(1);
-
-    const second = await connect();
-    await second.session.eraseLocalDatabase();
-    expect(second.td().destroyed).toBe(true);
   });
 });
 

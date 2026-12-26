@@ -194,6 +194,12 @@ export class MatrixSession implements ChatSession, MatrixCapabilities {
     await this.restart();
   }
 
+  async signOutForErase(): Promise<void> {
+    this.unsubscribe?.();
+    this.unsubscribe = null;
+    if (this.userId) await this.api.logout();
+  }
+
   private askForPassword(): void {
     const { userId, homeserverUrl } = this.options.parameters;
     this.setLogin({
@@ -641,12 +647,6 @@ export class MatrixSession implements ChatSession, MatrixCapabilities {
     this.unsubscribe?.();
     this.unsubscribe = null;
     await this.api.close();
-  }
-
-  async eraseLocalDatabase(): Promise<void> {
-    this.unsubscribe?.();
-    this.unsubscribe = null;
-    await this.api.erase();
   }
 
   private async requireRoom(roomId: string): Promise<MxRoom> {

@@ -8,7 +8,6 @@ export class FakeTdlib implements TdApi {
   readonly sent: TdObject[] = [];
   readonly handlers = new Map<string, Handler>();
   closed = false;
-  destroyed = false;
   private readonly listeners = new Set<(update: TdObject) => void>();
   private readonly lostListeners = new Set<() => void>();
 
@@ -38,10 +37,6 @@ export class FakeTdlib implements TdApi {
 
   async close(): Promise<void> {
     this.closed = true;
-  }
-
-  async destroy(): Promise<void> {
-    this.destroyed = true;
   }
 
   emit(update: TdObject): void {

@@ -127,16 +127,11 @@ pub async fn mx_resume(state: State<'_, Matrix>) -> Result<(), String> {
 
 #[tauri::command]
 pub async fn mx_close(state: State<'_, Matrix>) -> Result<(), String> {
-    take(&state).await;
-    Ok(())
-}
-
-#[tauri::command]
-pub async fn mx_erase(state: State<'_, Matrix>) -> Result<(), String> {
-    match take(&state).await {
-        Some(dir) => remove_dir(&dir),
-        None => Ok(()),
+    let session = state.0.lock().unwrap().take();
+    if let Some(session) = session {
+        session.stop_sync().await;
     }
+    Ok(())
 }
 
 #[cfg(test)]

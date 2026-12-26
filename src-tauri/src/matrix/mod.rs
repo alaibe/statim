@@ -151,9 +151,3 @@ impl Session {
         }
     }
 }
-
-async fn take(state: &State<'_, Matrix>) -> Option<PathBuf> {
-    let session = state.0.lock().unwrap().take()?;
-    session.stop_sync().await;
-    Some(session.data_directory())
-}

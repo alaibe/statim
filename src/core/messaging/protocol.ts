@@ -141,6 +141,8 @@ export interface ChatSession {
   subscribeLogin?(listener: (login: LoginState | null) => void): Unsubscribe;
   submitLogin?(value: string): Promise<void>;
   signOut?(): Promise<void>;
+  /** Signs out for good: unlike `signOut`, the session does not come back to ask for a new sign-in. */
+  signOutForErase?(): Promise<void>;
 
   streamMessages(onMessage: (m: ProtocolMessage) => void): Promise<Unsubscribe>;
   streamChats(onChat: (c: ProtocolChat) => void): Promise<Unsubscribe>;

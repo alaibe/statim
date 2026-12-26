@@ -65,17 +65,9 @@ export class TdJsonClient implements TdApi {
   }
 
   close(): Promise<void> {
-    return this.shutDown("close");
-  }
-
-  destroy(): Promise<void> {
-    return this.shutDown("destroy");
-  }
-
-  private shutDown(how: "close" | "destroy"): Promise<void> {
     if (this.state === "open") {
       this.state = "closing";
-      this.driver.send({ "@type": how }).catch(() => this.finishClose());
+      this.driver.send({ "@type": "close" }).catch(() => this.finishClose());
     }
     return this.closed;
   }

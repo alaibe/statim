@@ -173,11 +173,6 @@ class TauriMatrixClient implements MatrixApi {
     await this.release();
   }
 
-  async erase(): Promise<void> {
-    await invoke("mx_erase");
-    await this.release();
-  }
-
   private async release(): Promise<void> {
     this.listeners.clear();
     const unlisten = await this.unlisten;

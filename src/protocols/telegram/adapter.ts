@@ -202,6 +202,11 @@ export class TelegramSession implements ChatSession {
     await this.api.send({ "@type": "logOut" });
   }
 
+  async signOutForErase(): Promise<void> {
+    this.stopped = true;
+    if (this.me) await this.signOut();
+  }
+
   private setLogin(login: LoginState | null): void {
     this.login = login;
     for (const listener of this.loginListeners) listener(login);
@@ -755,11 +760,6 @@ export class TelegramSession implements ChatSession {
   async disconnect(): Promise<void> {
     this.stop();
     await this.api.close();
-  }
-
-  async eraseLocalDatabase(): Promise<void> {
-    this.stop();
-    await this.api.destroy();
   }
 
   private stop(): void {

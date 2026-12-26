@@ -76,8 +76,11 @@ Compromising one does not hand over the others.
 Everything stored is encrypted. One SQLCipher database per account for
 conversations and messages; XMTP, TDLib and matrix-rust-sdk keep their own
 encrypted stores beside it. Erasing an account deletes the databases, the media
-directories and the protocol stores before the keys, and signs out of Telegram
-and Matrix on the way.
+directories and the protocol stores before the keys.
+
+It first signs out of Telegram and Matrix, which needs the account to be open and
+online. Otherwise that session stays open on their side until you end it from
+another Telegram or Matrix app.
 
 **Signing is explicit.** A review screen shows what will be signed, and nothing
 is signed before you confirm. It covers sends, swaps, approvals and

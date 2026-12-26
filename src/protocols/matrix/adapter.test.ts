@@ -105,6 +105,20 @@ describe("MatrixSession sign-in", () => {
     expect(chat.self.participantId).toBe("");
   });
 
+  it("signs out for an erase without asking for a new sign-in", async () => {
+    const { chat, api } = await connect();
+    const states = trackLogin(chat);
+    await chat.signOutForErase();
+    api.emit({ type: "signedOut" });
+    await flush();
+    expect(api.named("logout")).toHaveLength(1);
+    expect(states.at(-1)).toBeNull();
+
+    const signedOut = await connect(null);
+    await signedOut.chat.signOutForErase();
+    expect(signedOut.api.named("logout")).toHaveLength(0);
+  });
+
   it("starts over when the homeserver ends the session, and says so", async () => {
     const { chat, api, persisted } = await connect();
     const states = trackLogin(chat);
@@ -1238,15 +1252,11 @@ describe("MatrixSession messages", () => {
     await expect(chat.send(DM_ID, { kind: "system", text: "x" })).rejects.toThrow("cannot send");
   });
 
-  it("closes without losing data, and erases on request", async () => {
+  it("closes on disconnect without signing out", async () => {
     const { chat, api } = await connect();
     await chat.disconnect();
     expect(api.closed).toBe(true);
-    expect(api.erased).toBe(false);
-
-    const second = await connect();
-    await second.chat.eraseLocalDatabase();
-    expect(second.api.erased).toBe(true);
+    expect(api.named("logout")).toHaveLength(0);
   });
 });
 

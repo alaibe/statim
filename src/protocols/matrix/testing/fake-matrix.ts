@@ -24,7 +24,6 @@ export class FakeMatrix implements MatrixApi {
   startParams: MxStartParams | null = null;
   loginResult: MxSession | Error = SESSION;
   closed = false;
-  erased = false;
   private readonly listeners = new Set<(update: MxUpdate) => void>();
 
   async start(params: MxStartParams): Promise<MxSession | null> {
@@ -214,10 +213,6 @@ export class FakeMatrix implements MatrixApi {
 
   async close(): Promise<void> {
     this.closed = true;
-  }
-
-  async erase(): Promise<void> {
-    this.erased = true;
   }
 
   emit(update: MxUpdate): void {

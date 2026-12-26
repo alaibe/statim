@@ -99,7 +99,6 @@ export const MATRIX_PROTOCOL = {
       persistSession: (next) => (next ? saveSession(accountId, next) : vaultDelete(sessionKey)),
     });
   },
-  // A live session erases through the SDK instead; this covers accounts that are not open.
   async eraseLocalData({ accountId }) {
     await vaultDelete(accountMatrixSessionKey(accountId));
     await eraseAccountDirectory("matrix", accountId);

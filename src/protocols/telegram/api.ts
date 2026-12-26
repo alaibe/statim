@@ -26,6 +26,4 @@ export interface TdApi {
   onLost(listener: () => void): () => void;
   /** Flushes TDLib's databases and frees the client. Local data survives. */
   close(): Promise<void>;
-  /** Closes TDLib and deletes everything it stored. */
-  destroy(): Promise<void>;
 }

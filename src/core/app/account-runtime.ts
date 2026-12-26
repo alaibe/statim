@@ -28,6 +28,8 @@ import { BotRuntime } from "./bot-runtime";
 import { ProtocolRuntime, type SessionFactory } from "./protocol-runtime";
 
 const BOTS_WAIT_MS = 15_000;
+/** An erase goes on after this, so it also works offline. */
+const SIGN_OUT_WAIT_MS = 10_000;
 
 export interface RuntimeAccount {
   accountId: string;
@@ -166,6 +168,7 @@ export class AccountRuntime {
 
     return this.serialize(async () => {
       if (active) {
+        await Promise.all([...retained.values()].map(signOutForErase));
         await this.stopCurrent("erasing");
       }
 
@@ -422,4 +425,13 @@ export class AccountRuntime {
   private isCurrent(generation: number): boolean {
     return this.current !== null && this.currentGeneration === generation && this.isDesired(generation);
   }
+}
+
+async function signOutForErase(session: ChatSession): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const waited = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, SIGN_OUT_WAIT_MS);
+  });
+  await Promise.race([session.signOutForErase?.().catch(() => {}), waited]);
+  clearTimeout(timer);
 }

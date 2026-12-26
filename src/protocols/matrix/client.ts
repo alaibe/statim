@@ -642,12 +642,6 @@ class RnMatrixClient implements MatrixApi {
     this.delegateHandle?.cancel();
     this.listeners.clear();
   }
-
-  async erase(): Promise<void> {
-    await this.close();
-    const dir = new Directory(`file://${this.params.dataDirectory}`);
-    if (dir.exists) dir.delete();
-  }
 }
 
 /** In a thread, a message that replies to nothing still points at the root, for clients without threads. */

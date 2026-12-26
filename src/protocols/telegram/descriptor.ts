@@ -77,7 +77,6 @@ export const TELEGRAM_PROTOCOL = {
       },
     });
   },
-  // A live session destroys through TDLib instead; this covers accounts that are not open.
   async eraseLocalData({ accountId }) {
     await eraseDatabase(accountId);
   },

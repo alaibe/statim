@@ -258,6 +258,4 @@ export interface MatrixApi {
   onUpdate(listener: (update: MxUpdate) => void): () => void;
   /** Stops syncing and frees the client. Local data survives. */
   close(): Promise<void>;
-  /** Closes and deletes everything the SDK stored. */
-  erase(): Promise<void>;
 }
