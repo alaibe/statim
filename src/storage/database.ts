@@ -47,7 +47,7 @@ export function runAccountDatabaseOperation<T>(
   return result;
 }
 
-/** Drizzle's wrapper carries the statement's parameters, which here are message text. */
+/** Drizzle's error carries the statement's parameters, which here are message text. */
 function withoutQuery(error: unknown): never {
   throw error instanceof DrizzleQueryError && error.cause !== undefined ? error.cause : error;
 }

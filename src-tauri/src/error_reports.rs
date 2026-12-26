@@ -1,5 +1,4 @@
-//! Error reports to `GlitchTip` in Sentry's envelope; the core, from the `use` lines to `auth`, is shared with Kestrel's
-//! and Grenier's `error_reports.rs`.
+//! Sends error reports to `GlitchTip`. The core, from the `use` lines to `auth`, is shared with Kestrel and Grenier.
 
 use std::collections::HashSet;
 use std::sync::Mutex;
@@ -262,7 +261,7 @@ pub fn system_version() -> Option<String> {
     plain_version(&format!("{} {version}", field("NAME=")?))
 }
 
-// The shell: Statim's panics and its Tauri commands. The page keeps the switch, in the vault, and tells what it says.
+// The shell: Statim's panics and its Tauri commands. The page keeps the switch in the vault, and passes it on.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -336,7 +335,7 @@ async fn post(endpoint: &str, version: &str, body: String) -> reqwest::Result<()
     Ok(())
 }
 
-/// Reports each panic from a thread of its own that nothing waits for, so a panic that ends the app may go unreported.
+/// Reports each panic from its own thread. Nothing waits for it, so a panic that ends the app may go unreported.
 pub fn watch_panics(reports: Arc<ErrorReports>) {
     if !reports.sends {
         return;

@@ -67,7 +67,7 @@ export function BubbleShell({
       ref={held ? undefined : bubbleRef}
       onLongPress={held ? undefined : open}
       onStartShouldSetResponderCapture={held ? () => true : undefined}
-      // Spelled out, not `contextMenu()`: react-hooks/refs reads passing `open` to a call during render as a ref read.
+      // Not `contextMenu()`: react-hooks/refs takes `open`, passed to a call during render, for a ref read.
       {...(process.env.EXPO_OS === "web" && !held
         ? {
             onContextMenu: (event: { preventDefault(): void }) => {

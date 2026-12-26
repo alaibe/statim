@@ -83,7 +83,6 @@ export function MessageActions({
 
   if (!anchor) return null;
 
-  // Destructive actions come last, after a separator.
   const ordered = [...actions.filter((a) => a.tone !== "danger"), ...actions.filter((a) => a.tone === "danger")];
   const firstDanger = ordered.findIndex((a) => a.tone === "danger");
 

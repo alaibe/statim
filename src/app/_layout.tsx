@@ -37,7 +37,7 @@ const HOST_UI: HostUi = {
   openSettings: (page) => openTab(page === "pin" ? "/settings/pin" : "/settings"),
 };
 
-/** The navigator paints with the system's colours: `bg` behind screens, `side` for bars, `line`, `fg`, `accent`. */
+/** The navigator paints with the design system's colours: `bg` behind screens, `side` for bars. */
 function navigationTheme(colors: ThemeColors): typeof DefaultTheme {
   const base = colors.scheme === "dark" ? DarkTheme : DefaultTheme;
   return {
@@ -58,15 +58,15 @@ function RootLayout() {
   const system = useSystemColorScheme();
   const choice = useAppearanceStore((s) => s.theme);
 
-  // With no preference from the system, dark: it is the system's home.
+  // Dark when the device has no preference, as in the design system.
   const scheme = choice === "system" ? (system ?? "dark") : choice;
-  // Given a resolved scheme, NativeWind pins Appearance on a phone; the desktop's dark class needs one.
+  // The desktop's dark class needs a resolved scheme. On a phone, NativeWind would pin Appearance to it.
   const applied = process.env.EXPO_OS === "web" ? (scheme === "dark" ? "dark" : "light") : choice;
   useEffect(() => {
     nativewindColorScheme.set(applied);
   }, [applied]);
   const [fontsLoaded, fontError] = useFonts(FONTS);
-  // WKWebView's user agent has no "Safari", so expo-font waits on FontFaceObserver, which times out at launch there.
+  // WKWebView's user agent has no "Safari", so expo-font waits on FontFaceObserver, which times out at launch.
   if (!fontsLoaded && !fontError && process.env.EXPO_OS !== "web") return null;
 
   return (

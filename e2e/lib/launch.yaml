@@ -1,4 +1,4 @@
-# Launches and waits for the chat list. A development build on the Android emulator takes about half a minute to load its bundle.
+# On the Android emulator, a development build takes about half a minute to load its bundle.
 appId: im.statim.app
 ---
 - runFlow: launch-app.yaml

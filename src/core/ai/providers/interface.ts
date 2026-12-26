@@ -1,7 +1,7 @@
 export interface CompletionRequest {
   readonly instructions: string;
   readonly prompt: string;
-  /** Where an on-device model stops; left to the model on a server. */
+  /** Where an on-device model stops. A model on a server decides itself. */
   readonly maxAnswerTokens: number;
 }
 

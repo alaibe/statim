@@ -1,4 +1,4 @@
-//! The XMTP worker's OPFS on Linux, whose WebKitGTK has no sync access handles: files under the app data, over `opfs://`.
+//! Keeps the XMTP worker's files in the app data over `opfs://` on Linux, as WebKitGTK has no OPFS sync access handles.
 
 use std::fs::{self, File, OpenOptions};
 use std::io::ErrorKind;

@@ -122,7 +122,7 @@ import ZapIcon from "lucide-react-native/icons/zap";
 import { useThemeColors } from "./hooks/use-theme-colors";
 import type { ColorName } from "./tokens";
 
-/** The interface's icons, Lucide's and only those an app needs, so the bundle carries no others. */
+/** Only the Lucide icons an app needs, so the bundle carries no others. */
 const ICONS = {
   archive: ArchiveIcon,
   "arrow-left": ArrowLeftIcon,

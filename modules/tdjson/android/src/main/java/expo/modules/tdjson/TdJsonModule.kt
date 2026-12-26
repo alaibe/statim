@@ -50,7 +50,7 @@ class TdJsonModule : Module() {
   }
 
   companion object {
-    // All AsyncFunctions share one thread and receive blocks; TDLib allows one receive per process.
+    // AsyncFunctions share one thread, which receive would block. TDLib allows one receive per process.
     private val receiver = Executors.newSingleThreadExecutor()
   }
 }

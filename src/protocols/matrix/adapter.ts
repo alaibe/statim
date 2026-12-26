@@ -78,7 +78,7 @@ export class MatrixSession implements ChatSession, MatrixCapabilities {
   private readonly chatListeners = new Set<(chat: ProtocolChat) => void>();
   private readonly rooms = new Map<string, MxRoom>();
   private readonly typing = new Map<string, boolean>();
-  /** When the newest event someone else has read in each room was sent. */
+  /** For each room, when the newest event read by someone else was sent. */
   private readonly readMarks = new Map<string, number>();
   private readonly pollAnswers = new Map<string, string[]>();
   private readonly members = new Map<string, MxMember[]>();
@@ -858,7 +858,7 @@ function describeLoginError(error: unknown): string {
   return message;
 }
 
-/** A bridge's one-to-one portal not marked direct holds just you, the other person and its bots. */
+/** A bridged one-to-one chat not marked direct holds just you, the other person and bots. */
 function humansIn(room: MxRoom, roster: readonly string[] = []): number {
   const bots = new Set([...room.elevated, ...room.heroes, ...roster].filter(isBridgeBot));
   return (room.memberCount ?? 0) - bots.size;

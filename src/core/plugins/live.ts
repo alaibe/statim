@@ -14,7 +14,7 @@ export function notifyLiveViews(pluginId: PluginId): void {
   pending.add(pluginId);
   if (scheduled) return;
   scheduled = true;
-  // A task later, the writer that triggered this has finished its own follow-up work.
+  // Waits a task, so the writer behind this has finished its follow-up work.
   setTimeout(() => {
     scheduled = false;
     const bumped = [...pending];

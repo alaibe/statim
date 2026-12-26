@@ -44,7 +44,7 @@ export function useAppBoot(): void {
 const CLOCK_TICK_MS = 10_000;
 const SLEPT_MS = 30_000;
 
-/** Coming back online or from sleep, seen as the clock jumping, lets protocols re-open. */
+/** Protocols re-open when back online or from sleep, seen as the clock jumping. */
 function watchForWake(): () => void {
   const resume = () => accountRuntime.resume();
   let tick = Date.now();

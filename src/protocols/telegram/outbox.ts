@@ -10,7 +10,7 @@ interface Pending {
 export class Outbox {
   private readonly pending = new Map<number, Pending>();
 
-  /** Waiting for the real id turns a rejected send into a failed message; when slow, the placeholder will do. */
+  /** Waits for the real id, so a rejected send shows as failed. When slow, the placeholder will do. */
   await(sent: TdMessage): Promise<TdMessage> {
     if (!sent.sending_state) return Promise.resolve(sent);
     return new Promise((resolve, reject) => {

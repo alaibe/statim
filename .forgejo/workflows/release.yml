@@ -128,7 +128,7 @@ jobs:
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
     steps:
-      # actions/checkout adds a safe.directory to the global git config: a throwaway one, not Anthony's ~/.gitconfig.
+      # A throwaway git config, or actions/checkout would add a safe.directory to Anthony's ~/.gitconfig.
       - uses: https://github.com/actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         env:
           GIT_CONFIG_GLOBAL: ${{ runner.temp }}/gitconfig
@@ -154,7 +154,7 @@ jobs:
           rustup install --no-self-update
           rustup target add aarch64-apple-darwin x86_64-apple-darwin
           cargo --version
-          # Whole outputs: `| head` would end a command early, and the pipe's SIGPIPE fails the step.
+          # No `| head`: it would end a command early, and the SIGPIPE would fail the step.
           xcodebuild -version; node --version; npm --version; gh --version
 
       - name: JavaScript packages
@@ -172,7 +172,7 @@ jobs:
           [ "$found" = "$VERSION" ] || { echo "the app says $found, expected $VERSION" >&2; exit 1; }
           echo "APP=$APP" >> "$GITHUB_ENV"
 
-      # GlitchTip on errors.laibe.cc reads a report's stack with these; a release goes out without them too.
+      # errors.laibe.cc shows a report's real files and lines with these. A release goes out without them too.
       - name: Upload the source maps
         continue-on-error: true
         timeout-minutes: 5
@@ -275,7 +275,7 @@ jobs:
       # cmake for aws-lc, perl for OpenSSL, libudev for hidapi; flock because apt refuses a cache another job holds.
       - name: Linux packages and gh
         run: |
-          # archive.ubuntu.com crawls from the home server and security.ubuntu.com doesn't answer: Ubuntu's French mirror.
+          # Ubuntu's French mirror: from the home server, archive.ubuntu.com crawls and security.ubuntu.com doesn't answer.
           sudo sed -i -E 's#https?://(archive|security)\.ubuntu\.com/ubuntu#http://fr.archive.ubuntu.com/ubuntu#g' /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
           sudo mkdir -p /cache/apt/archives/partial
           sudo apt-get update
@@ -330,7 +330,7 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: 1
         run: npx tauri build --config src-tauri/tauri.release.conf.json -- --locked
 
-      # GlitchTip on errors.laibe.cc reads a report's stack with these; a release goes out without them too.
+      # errors.laibe.cc shows a report's real files and lines with these. A release goes out without them too.
       - name: Upload the source maps
         continue-on-error: true
         timeout-minutes: 5
@@ -363,9 +363,9 @@ jobs:
     timeout-minutes: 120
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
-      # The perl OpenSSL's build runs (openssl-src reads PERL): Strawberry's, never the MSYS one in Git's bash.
+      # OpenSSL's build (openssl-src) reads PERL: Strawberry's perl, never the MSYS one in Git's bash.
       PERL: C:\Strawberry\perl\bin\perl.exe
-      # Outside the job's folder, which the runner deletes, so crates and Tauri's WiX and NSIS stay between releases.
+      # Outside the job's folder, which the runner deletes: crates and Tauri's WiX and NSIS stay between releases.
       CARGO_TARGET_DIR: C:\runner\target\statim
     defaults:
       run:
@@ -406,7 +406,7 @@ jobs:
           npx tauri build --config src-tauri/tauri.release.conf.json --config "$env:RUNNER_TEMP\local-tools.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      # GlitchTip on errors.laibe.cc reads a report's stack with these; a release goes out without them too.
+      # errors.laibe.cc shows a report's real files and lines with these. A release goes out without them too.
       - name: Upload the source maps
         continue-on-error: true
         timeout-minutes: 5
@@ -471,7 +471,7 @@ jobs:
           find . -maxdepth 1 -type f ! -name '*.sig' -printf '%f\n' | sort | xargs sha256sum -- > "$RUNNER_TEMP/SHA256SUMS"
           cat "$RUNNER_TEMP/SHA256SUMS"
 
-      # FEED: each updater key, an installer's own before the bare one, and its file ({v} is the version).
+      # FEED: each updater key and its file ({v} is the version). An installer's own key comes before the bare one.
       - name: latest.json
         working-directory: files
         env:
@@ -611,7 +611,7 @@ jobs:
       ANDROID_HOME: /opt/homebrew/share/android-commandlinetools
       JAVA_HOME: /opt/homebrew/opt/openjdk@21
     steps:
-      # actions/checkout adds a safe.directory to the global git config: a throwaway one, not Anthony's ~/.gitconfig.
+      # A throwaway git config, or actions/checkout would add a safe.directory to Anthony's ~/.gitconfig.
       - uses: https://github.com/actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         env:
           GIT_CONFIG_GLOBAL: ${{ runner.temp }}/gitconfig
@@ -643,7 +643,7 @@ jobs:
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
     steps:
-      # actions/checkout adds a safe.directory to the global git config: a throwaway one, not Anthony's ~/.gitconfig.
+      # A throwaway git config, or actions/checkout would add a safe.directory to Anthony's ~/.gitconfig.
       - uses: https://github.com/actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         env:
           GIT_CONFIG_GLOBAL: ${{ runner.temp }}/gitconfig

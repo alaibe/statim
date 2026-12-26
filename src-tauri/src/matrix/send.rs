@@ -6,7 +6,7 @@ use matrix_sdk::ruma::events::room::ImageInfo;
 use matrix_sdk::ruma::events::sticker::{StickerEventContent, StickerEventContentWithoutRelation};
 
 impl Session {
-    /// Straight to the homeserver, so a rejection rejects here; returns the new event's id.
+    /// Straight to the homeserver, so its refusal fails here. Returns the new event's id.
     pub(super) async fn send(
         &self,
         room_id: &RoomId,

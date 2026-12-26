@@ -31,7 +31,7 @@ export function MessageText({
 }: {
   text: string;
   fromMe: boolean;
-  /** The time, at the end of a one-paragraph text; `label` is what it reads, to keep its room free. */
+  /** The time, at the end of a one-paragraph text. `label` is its words, drawn unseen to keep room for it. */
   footer?: { node: ReactNode; label: string };
   chatId?: ChatId;
   onCommand?: (command: string) => void;
@@ -139,7 +139,7 @@ function Blocks({ blocks, look }: { blocks: readonly Block[]; look: Look }) {
   });
 }
 
-/** In a held bubble on iOS, a UITextView: a selectable Text there only copies the whole of itself. */
+/** A held bubble on iOS uses a UITextView: a selectable Text there only copies the whole of itself. */
 function Paragraph({
   style,
   selectable,

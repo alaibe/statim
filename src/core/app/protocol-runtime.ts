@@ -110,7 +110,7 @@ export class ProtocolRuntime {
     this.retries.clear();
   }
 
-  /** Asks a session to reopen what dropped and fetches its chats again if it missed something; a session that cannot is replaced. */
+  /** Asks a session to reopen what dropped, and fetches its chats again if it missed something. Failing that, replaces it. */
   private async resumeOne(protocolId: ProtocolId, session: ChatSession): Promise<void> {
     if (this.resuming.has(protocolId)) return;
     this.resuming.add(protocolId);
@@ -338,7 +338,7 @@ export class ProtocolRuntime {
     }
   }
 
-  /** Drops the protocol projection of `only` (every protocol by default) but keeps local chats. */
+  /** Disconnects `only` (every protocol by default) and drops its chats, but keeps local ones. */
   async stop(only?: ProtocolId[]): Promise<void> {
     for (const protocol of only ?? this.sessions.keys()) this.cache?.pause(protocol);
     for (const protocol of only ?? []) {

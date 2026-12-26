@@ -1,4 +1,4 @@
-//! Tailscale Serve on port 8448 leaves whatever the person already serves on 443 alone.
+//! Tailscale Serve uses port 8448, so whatever the person already serves on 443 stays.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};

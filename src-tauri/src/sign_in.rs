@@ -1,4 +1,4 @@
-//! Sign-in comes back to a local port or the URL scheme, so what it hands over passes through no website.
+//! Sign-in comes back to a local port or the app's URL scheme, so no website sees what it hands over.
 
 use std::io::{BufRead, BufReader, ErrorKind, Write};
 use std::net::{Ipv4Addr, Ipv6Addr, TcpListener, TcpStream};

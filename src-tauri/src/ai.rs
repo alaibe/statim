@@ -1,4 +1,4 @@
-//! Errors carry the codes the phone's native module rejects with.
+//! Errors carry the same codes as the phone's native module.
 
 use serde::Serialize;
 

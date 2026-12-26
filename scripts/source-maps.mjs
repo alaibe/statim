@@ -1,5 +1,4 @@
-// Moves the build's source maps out of dist, which ships in the app, into source-maps/, beside a copy of the
-// JavaScript they describe: release.yml uploads that folder to errors.laibe.cc.
+// Moves the source maps out of dist, which ships in the app. release.yml uploads source-maps/ to errors.laibe.cc.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { basename, join } from "node:path";
 

@@ -34,7 +34,7 @@ interface SidebarItemProps {
   children?: React.ReactNode;
 }
 
-/** A 32 square badge host, radius `md`, its name and shortcut in a tooltip beside it; the current place on `accent-soft` with the rail's 2px `accent` marker. */
+/** A 32 square, radius `md`, its name and shortcut in a tooltip. The current place sits on `accent-soft`, with a 2px `accent` marker. */
 export function SidebarItem({ place, current, onPress, children }: SidebarItemProps) {
   const colors = useThemeColors();
   const tooltip = useTooltip();

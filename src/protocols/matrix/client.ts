@@ -184,7 +184,7 @@ class RnMatrixClient implements MatrixApi {
         .subscribeToRooms(fresh)
         .catch(() => {});
     }
-    // The rooms are all here once a batch that arrived after the server answered is announced.
+    // All rooms are here once a batch that came after the server's answer is announced.
     const loaded = this.loaded;
     const rooms = [...touched.values()];
     this.announcing = this.announcing
@@ -312,7 +312,7 @@ class RnMatrixClient implements MatrixApi {
   private emitItem(roomId: string, item: sdk.TimelineItemLike, replaced: sdk.TimelineItemLike | undefined): void {
     const event = this.toMxEvent(roomId, item);
     if (!event) return;
-    // A receipt moving brings the same event again.
+    // The same event comes again when a receipt moves.
     if (replaced && sameValue(this.toMxEvent(roomId, replaced), event)) return;
     this.emit({ type: "event", event });
   }

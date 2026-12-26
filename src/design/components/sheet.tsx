@@ -26,7 +26,7 @@ interface SheetState {
   afterClose: (() => void) | null;
 }
 
-/** UIKit presents nothing while a sheet dismisses and nothing reports when that ends, so this is a fixed wait. */
+/** A fixed wait: UIKit presents nothing while a sheet dismisses, and nothing reports when that ends. */
 export const SHEET_DISMISS_MS = 500;
 
 export const useSheetStore = create<SheetState>(() => ({ current: null, afterClose: null }));

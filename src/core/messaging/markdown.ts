@@ -51,14 +51,14 @@ const marked = new Marked({
 
 const MARKUP = /[*_~`>#[\\]|^\s*(?:[-+]|\d+[.)])\s/m;
 
-// GFM's bare-address rule; outside a link label marked takes it as written, backslash escapes included.
+// GFM's bare-address rule. Outside a link label, `marked` takes them as written, backslash escapes included.
 const AUTOLINK = /(?:(?:https?|ftp):\/\/|www\.)[a-z0-9-][^\s<]*/gi;
 
 export function hasMarkup(text: string): boolean {
   return MARKUP.test(text);
 }
 
-/** Where plain text holds an address marked links as written, as [start, end) ranges. */
+/** The [start, end) ranges of bare addresses in plain text, which `marked` links as written. */
 export function autolinkRanges(text: string): [start: number, end: number][] {
   return [...text.matchAll(AUTOLINK)].map((match) => [match.index, match.index + match[0].length]);
 }

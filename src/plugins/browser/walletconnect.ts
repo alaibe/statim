@@ -38,7 +38,7 @@ interface WalletConnectState {
   initializing: boolean;
   error: string | null;
   queue: PendingItem[];
-  /** The answer to the head of the queue that is in flight. */
+  /** The answer being sent to the first item in the queue. */
   answering: "approve" | "reject" | null;
   /** True while the QR scanner is on screen. The camera runs only then. */
   scanning: boolean;

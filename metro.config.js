@@ -18,7 +18,7 @@ const NODE_SHIMS = {
   crypto: require.resolve("expo-crypto"),
 };
 
-/** Without exports to dodge Metro's `browser`-field warning; newer majors have no `main`, hence the catch. */
+/** Without `exports`, to avoid Metro's `browser`-field warning. Newer majors have no `main`, hence the catch. */
 const BROWSER_FIELD_OVER_EXPORTS = /^(uint8arrays|multiformats|@noble\/hashes)(\/|$)/;
 
 /** On web Metro takes Reanimated's precompiled `main`, whose `react/jsx-runtime` import drops `className`. */

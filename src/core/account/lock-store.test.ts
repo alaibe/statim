@@ -22,7 +22,7 @@ beforeEach(() => {
 
 describe("arming the lock", () => {
   it("requires passing the prompt first", async () => {
-    // Otherwise a biometric that does not work is found out at next launch, locked out of the app.
+    // Otherwise a biometric that does not work shows only at the next launch, and locks the user out.
     authenticateAsync.mockResolvedValue({ success: false } as never);
 
     expect(await setLockEnabled(true)).toBe(false);

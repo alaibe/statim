@@ -16,7 +16,7 @@ export interface Note {
   body: string;
 }
 
-/** Both devices derive the same key from the account's secret; the tag names it without its address. */
+/** Both devices derive this from the account's secret. The tag names the account without its address. */
 export interface NoteKey {
   key: string;
   tag: string;

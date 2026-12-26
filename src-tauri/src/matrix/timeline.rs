@@ -77,7 +77,7 @@ impl Session {
         let Some(event) = to_mx_event(room_id, item) else {
             return;
         };
-        // A receipt moving brings the same event again.
+        // The same event comes again when a receipt moves.
         if replaced.and_then(|old| to_mx_event(room_id, old)).as_ref() == Some(&event) {
             return;
         }

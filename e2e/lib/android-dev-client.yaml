@@ -1,4 +1,4 @@
-# Loads the development build from Metro and waits for its first screen, so the dev client reopens it on every later launchApp.
+# Loads the development build once, so that the dev client reopens it on every later launchApp.
 appId: im.statim.app
 ---
 - openLink: ${DEV_CLIENT_URL}

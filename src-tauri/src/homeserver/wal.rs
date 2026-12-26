@@ -1,4 +1,4 @@
-//! RocksDB can lose bytes mid-log, putting later records off its 32 KB blocks; reframing lets tuwunel open.
+//! RocksDB can lose bytes mid-log, putting later records off its 32 KB blocks. Reframing lets tuwunel open.
 
 use std::fs::File;
 use std::io::Write;

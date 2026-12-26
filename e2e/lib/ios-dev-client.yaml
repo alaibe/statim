@@ -1,4 +1,4 @@
-# Loads the dev build so later launchApps reopen it; a new simulator asks to open it, then shows the dev menu.
+# Loads the dev build so later launchApps reopen it. A new simulator asks to open it, then shows the dev menu.
 appId: im.statim.app
 ---
 - openLink: ${DEV_CLIENT_URL}

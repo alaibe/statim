@@ -1,5 +1,5 @@
 # Mondays at 06:20 in Paris: the guide's screenshots into laibe, the App Store's into screenshots/store/ios.
-# No Google Play job: the mac runner has no Android emulator; screenshots/capture.sh store-android runs by hand.
+# No Google Play job, as the mac runner has no Android emulator: run screenshots/capture.sh store-android by hand.
 
 name: Screenshots
 
@@ -24,7 +24,7 @@ jobs:
     env:
       METRO_PORT: 8099
     steps:
-      # actions/checkout adds a safe.directory to the global git config: a throwaway one, not Anthony's ~/.gitconfig.
+      # A throwaway git config, or actions/checkout would add a safe.directory to Anthony's ~/.gitconfig.
       - uses: https://github.com/actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: main
@@ -55,7 +55,7 @@ jobs:
           rm -rf "$RUNNER_TEMP/laibe"
           git clone --depth 1 ssh://git@git.laibe.cc:2222/anthony/laibe.git "$RUNNER_TEMP/laibe"
 
-      # A port of its own, so a Metro already running on the Mac isn't the one serving main.
+      # Its own port, so that a Metro already running on the Mac doesn't serve this build.
       - name: Capture
         run: |
           CI=1 npx expo start --dev-client --port "$METRO_PORT" > "$RUNNER_TEMP/metro.log" 2>&1 &

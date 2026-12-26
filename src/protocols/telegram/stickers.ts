@@ -15,7 +15,7 @@ interface TdStickerSets extends TdObject {
 }
 
 const RECENT = "recent";
-/** Above chat photos and message media: the picker is what you are looking at. */
+/** Loads before chat photos and message media: you are looking at the picker. */
 const PICKER_PRIORITY = 24;
 
 /** Your recent stickers and installed packs, as the picker asks for them. */

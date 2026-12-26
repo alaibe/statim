@@ -23,7 +23,7 @@ pub fn build_index() -> Option<usize> {
     }
 }
 
-/// Indexed by `build_index`; the Mac's is our own build, with the libolm its mautrix bridges link.
+/// Indexed by `build_index`. The Mac's is our own build, with the libolm its mautrix bridges link.
 const SERVER: [Option<&[Pin]>; 3] = [
     Some(&[
         Pin {

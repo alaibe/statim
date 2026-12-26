@@ -28,7 +28,7 @@ export class ReadMarks {
     this.sentUpTo.set(id, Math.max(at, this.sentUpTo.get(id) ?? 0));
   }
 
-  /** Raises the chat's read mark to `at`; whether that can add a tick. */
+  /** Raises the chat's read mark; true if that can add a tick. */
   raise(id: string, at: number): boolean {
     const known = this.read.get(id) ?? 0;
     if (at <= known) return false;

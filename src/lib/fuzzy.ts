@@ -141,7 +141,7 @@ function typos(want: readonly string[], have: readonly string[]): number {
   return Math.min(...rows[want.length]);
 }
 
-/** Items whose label has each word of `query` by its letters in order, best first, else the nearest one, as `near`. */
+/** Items whose label has the letters of each `query` word in order, best first. With none, the nearest one, as `near`. */
 export function search<T>(
   items: readonly T[],
   labelOf: (item: T) => string,

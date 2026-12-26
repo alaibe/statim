@@ -32,7 +32,7 @@ jobs:
       # cmake for aws-lc, perl for OpenSSL, libudev for hidapi; flock because apt refuses a cache another job holds.
       - name: Linux packages
         run: |
-          # archive.ubuntu.com crawls from the home server and security.ubuntu.com doesn't answer: Ubuntu's French mirror.
+          # Ubuntu's French mirror: from the home server, archive.ubuntu.com crawls and security.ubuntu.com doesn't answer.
           sudo sed -i -E 's#https?://(archive|security)\.ubuntu\.com/ubuntu#http://fr.archive.ubuntu.com/ubuntu#g' /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
           sudo mkdir -p /cache/apt/archives/partial
           sudo apt-get update
@@ -113,10 +113,10 @@ jobs:
       image: swift:6.4.2-noble
     timeout-minutes: 15
     steps:
-      # The image has git but not the Node actions/checkout runs on.
+      # actions/checkout needs Node, which the image lacks.
       - name: Node
         run: |
-          # archive.ubuntu.com crawls from the home server and security.ubuntu.com doesn't answer: Ubuntu's French mirror.
+          # Ubuntu's French mirror: from the home server, archive.ubuntu.com crawls and security.ubuntu.com doesn't answer.
           sed -i -E 's#https?://(archive|security)\.ubuntu\.com/ubuntu#http://fr.archive.ubuntu.com/ubuntu#g' /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends nodejs > /dev/null

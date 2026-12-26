@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Signs inside out for notarization; the identity must be in the keychain search list or the one passed.
+# Signs inside out, for notarization. The identity must be in the keychain passed, or in the search list.
 set -euo pipefail
 
 usage="usage: sign-macos.sh <Statim.app> <identity> [keychain]"

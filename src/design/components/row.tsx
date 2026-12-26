@@ -33,7 +33,6 @@ export interface RowProps {
   previewLines?: number;
 }
 
-/** The accent dot of an unread row. */
 export function UnreadDot() {
   const colors = useThemeColors();
   return (

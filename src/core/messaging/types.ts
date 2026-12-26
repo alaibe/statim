@@ -180,7 +180,7 @@ interface ChatFields<Id extends AnyChatId> {
   readonly unreadCount?: number;
   readonly mentionCount?: number;
   readonly markedUnread?: boolean;
-  /** When the latest of your messages the other side has read was sent; unset where the protocol does not say. */
+  /** When your latest message that the other side has read was sent; unset where the protocol does not say. */
   readonly readUpTo?: number;
   /** The draft the protocol keeps for this chat; empty when there is none. Unset where drafts stay on the device. */
   readonly draft?: string;

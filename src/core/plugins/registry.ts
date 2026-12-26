@@ -1,4 +1,4 @@
-/** `showIn` and ownership gate before de-duplication, so each protocol can have its own `/balance`. */
+/** Checks `showIn` and ownership before dropping duplicates, so each protocol can have a `/balance`. */
 import { reportError } from "../error-reports/error-reports";
 import { type Bot, botChatId } from "../messaging/bots";
 import { supports } from "../messaging/capability";
@@ -239,7 +239,7 @@ export class PluginRegistry {
     });
   }
 
-  /** Core first, then plugins. No scope skips the `showIn` gate; no chat skips ownership. */
+  /** Core first, then plugins. No scope: `showIn` is not checked. No chat: ownership is not. */
   private *entries(chatId?: ChatId, scope?: ChatScope): Generator<CommandEntry> {
     for (const command of this.coreCommands()) {
       if (scope !== undefined && !inScope(command.showIn, scope)) continue;

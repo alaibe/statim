@@ -26,7 +26,7 @@ impl Os {
         }
     }
 
-    /// A plain browser's, fixed: Umami hashes it into the session and drops one naming the app as a bot.
+    /// A fixed browser's: Umami hashes it into the session, and drops one that names the app as a bot.
     pub fn user_agent(self) -> &'static str {
         match self {
             Os::MacOs => {

@@ -15,7 +15,7 @@ use super::{transport, BACKGROUND};
 const SKILL: &str = include_str!("../../../skills/statim/SKILL.md");
 const HELP: &str = include_str!("../../cli/help.txt");
 
-/// How long a copy started for the command line gets to open its socket.
+/// How long an app started by the command line has to open its socket.
 const START_TIMEOUT: Duration = Duration::from_secs(90);
 
 /// `Some(exit code)` when this process runs a command instead of being the app.

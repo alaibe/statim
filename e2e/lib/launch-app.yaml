@@ -1,4 +1,4 @@
-# Taps this run's Metro only after 30 s: the dev client's server list can stick, but also flashes on launch.
+# Taps this run's Metro only after 30 s: the dev client's server list flashes on every launch, and sometimes stays.
 appId: im.statim.app
 ---
 - launchApp

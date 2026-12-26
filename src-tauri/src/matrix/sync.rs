@@ -76,7 +76,7 @@ impl Session {
         let mut listed = false;
         futures_util::pin_mut!(diffs);
         while let Some(batch) = diffs.next().await {
-            // The rooms are all here once a batch that arrived after the server answered is announced.
+            // All rooms are here once a batch that came after the server's answer is announced.
             let loaded = matches!(room_list.loading_state().get(), RoomListLoadingState::Loaded { .. });
             let (touched, grew) = self.apply_room_diffs(&mut entries, batch);
             let fresh: Vec<OwnedRoomId> = touched
@@ -183,7 +183,7 @@ impl Session {
             seen.insert(id.clone(), preview.timestamp);
             previous
         };
-        // No event on a first sighting, or when a live timeline reports its own; else the latest stands in.
+        // No event on a room's first showing, or when its live timeline reports one. Else the latest stands in.
         if seen.is_none() || self.touch_live(&id).await.is_some() {
             return Some((mapped, None));
         }

@@ -23,7 +23,7 @@ export default function SheetRoute() {
       }
     : current;
 
-  // Unmounting is how a swipe-to-dismiss reaches the owner.
+  // Swiping to dismiss only unmounts the sheet: tell its owner.
   useEffect(
     () => () => {
       const { current: closing, afterClose } = useSheetStore.getState();

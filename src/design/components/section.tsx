@@ -30,10 +30,7 @@ interface SectionProps {
   children?: React.ReactNode;
 }
 
-/**
- * Lines and headings instead of cards. On the desktop rows sit on `bg` with a 1px `line` above each; on a phone they
- * sit on `panel` between edge-to-edge lines, with the label above.
- */
+/** Lines and headings, not cards: rows on `bg`, a 1px `line` above each; on a phone, on `panel` between edge-to-edge lines. */
 export function Section({
   label,
   heading,

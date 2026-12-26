@@ -29,7 +29,7 @@ jobs:
       MACOSX_DEPLOYMENT_TARGET: '15.0'
       TAG: homeserver-${{ inputs.tuwunel }}
     steps:
-      # actions/checkout adds a safe.directory to the global git config: a throwaway one, not Anthony's ~/.gitconfig.
+      # A throwaway git config, or actions/checkout would add a safe.directory to Anthony's ~/.gitconfig.
       - uses: https://github.com/actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         env:
           GIT_CONFIG_GLOBAL: ${{ runner.temp }}/gitconfig

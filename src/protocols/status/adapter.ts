@@ -411,7 +411,7 @@ export class StatusSession implements ChatSession {
     await this.catchUp().catch((error) => console.warn("[status] catch-up failed", error));
   }
 
-  /** Whether the node answers is the link. */
+  /** The link follows whether the node answers. */
   private async reach<T>(call: () => Promise<T>): Promise<T> {
     try {
       const answer = await call();
