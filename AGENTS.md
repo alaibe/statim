@@ -45,7 +45,7 @@ https://docs.expo.dev/versions/v57.0.0/ before writing Expo, Expo Router or Reac
 
 ## Design
 
-- Statim follows the laibe design system as of 2026-12-01 (`git.laibe.cc/anthony/design`) with the `ultraviolet` accent. Before a UI change, read its `principles.md` and the component pages it touches.
+- Statim follows the laibe design system as of 2026-12-27 (`git.laibe.cc/anthony/design`) with the `ultraviolet` accent. Before a UI change, read its `principles.md` and the component pages it touches.
 - `src/design/laibe/tokens.css` is the system's `tokens/tokens.css`, byte for byte. Never edit it: replace it on a new entry in the system's changelog, and run `npm run tokens`. That writes the colours (light and dark), sizes, radii, durations and shadows under the system's names into `src/design/laibe/tokens.json` and `src/global.css`. Tailwind's theme is that and nothing else.
 - `src/design/components` ports the system's `components.css` to React Native: one file per component page, named like the page, with every value kept. Screens use them, and take type only from `Text`'s roles (`display title heading label control meta body reading code stat`). They draw any colour or radius of their own through `style`, from `useThemeColors()` and the token constants.
 - `className` is for layout only: lint fails on a colour, radius, type or arbitrary class, or a raw colour, in `src/app`, `src/features` or `src/plugins`. One primary button per screen: `Screen`, dialogs and sheets report a second one in development.

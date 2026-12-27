@@ -16,10 +16,9 @@ import { useThemeColors } from "../hooks/use-theme-colors";
 import { Icon, type IconName } from "../icon";
 import { useEscapeKey } from "../lib/escape-key";
 import { desktop } from "../lib/platform";
-import { Control, Layout, Space } from "../tokens";
+import { Control, focusRing, Layout, Radius, Space } from "../tokens";
 import { IconButton } from "./button";
 import { DialogSurface, scrimColor } from "./dialog";
-import { BARE } from "./input";
 import { Keys } from "./keycap";
 import { Pressable } from "./pressable";
 import { Text, textStyle } from "./text";
@@ -93,6 +92,7 @@ export function CommandPalette({ visible, onClose, groups, query, onQuery }: Com
   const colors = useThemeColors();
   const window = useWindowDimensions();
   const [index, setIndex] = useState(0);
+  const [focused, setFocused] = useState(false);
   useEscapeKey(visible, onClose);
 
   const { groups: shown, spans, missed } = useMemo(() => filterPalette(groups, query), [groups, query]);
@@ -135,7 +135,6 @@ export function CommandPalette({ visible, onClose, groups, query, onQuery }: Com
     >
       <RNText style={[PROMPT, { color: colors.accent }]}>{">"}</RNText>
       <TextInput
-        {...BARE}
         autoFocus
         autoCapitalize="none"
         autoCorrect={false}
@@ -150,7 +149,21 @@ export function CommandPalette({ visible, onClose, groups, query, onQuery }: Com
           setIndex(0);
         }}
         onKeyPress={onKeyPress}
-        style={[PROMPT, { flex: 1, height: "100%", color: colors.fg }]}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        hitSlop={(Layout["palette-input"] - Control.md) / 2}
+        style={[
+          PROMPT,
+          {
+            flex: 1,
+            height: Control.md,
+            paddingHorizontal: Space[2],
+            paddingVertical: 0,
+            borderRadius: Radius.md,
+            color: colors.fg,
+          },
+          focused && !desktop ? { boxShadow: focusRing(colors) } : null,
+        ]}
       />
       {desktop ? null : <IconButton icon="x" label="Close" onPress={onClose} />}
     </View>
