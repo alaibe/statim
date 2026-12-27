@@ -93,7 +93,11 @@ pub async fn homeserver_start(
     if let Some(previous) = running.take() {
         previous.close().await;
     }
-    let mut started = start(account_id, dir, &bin_dir(&app).await?).await?;
+    let bin = bin_dir(&app).await?;
+    if artifacts::override_dir().is_none() {
+        update_bridges(&dir, &bin).await;
+    }
+    let mut started = start(account_id, dir, &bin).await?;
     if started.dir.join("served").exists() {
         if let Some(cli) = tailscale::cli() {
             match serve(&cli).await {
@@ -266,6 +270,15 @@ fn enabled_bridges(dir: &Path) -> Vec<&'static Bridge> {
         .iter()
         .filter(|bridge| saved.lines().any(|line| line.trim() == bridge.id))
         .collect()
+}
+
+/// A bridge whose new build can't be downloaded keeps the one it has.
+async fn update_bridges(dir: &Path, bin: &Path) {
+    for pin in enabled_bridges(dir).into_iter().filter_map(Bridge::pin) {
+        if let Err(error) = artifacts::install(bin, &[pin]).await {
+            log::warn!("[homeserver] bridge not updated: {error}");
+        }
+    }
 }
 
 async fn start(account: String, dir: PathBuf, bin: &Path) -> Result<Running, String> {

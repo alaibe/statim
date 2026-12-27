@@ -1,6 +1,7 @@
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use std::time::Duration;
 
 use sha2::{Digest, Sha256};
 
@@ -82,7 +83,15 @@ pub fn override_dir() -> Option<PathBuf> {
 }
 
 async fn download(pin: &Pin, path: &Path) -> Result<(), String> {
-    let body = reqwest::get(pin.url)
+    // The server waits for this as it starts, so a stalled network must not hold it.
+    let client = reqwest::Client::builder()
+        .connect_timeout(Duration::from_secs(10))
+        .read_timeout(Duration::from_secs(30))
+        .build()
+        .map_err(|e| e.to_string())?;
+    let body = client
+        .get(pin.url)
+        .send()
         .await
         .and_then(reqwest::Response::error_for_status)
         .map_err(|e| format!("Could not download {}: {e}", pin.file))?
@@ -158,6 +167,20 @@ mod tests {
             sha256: "9a3a45d01531a20e89ac6ae10b0b0beb0492acd7216a368aa062d1a5fecaf9cd",
         }];
         assert_eq!(install(&dir, &pins).await, Ok(()));
+    }
+
+    #[tokio::test]
+    async fn keeps_the_old_file_when_the_new_one_cannot_be_downloaded() {
+        let dir = std::env::temp_dir().join("statim-pins-offline");
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("mautrix-discord"), b"old").unwrap();
+        let pins = [Pin {
+            file: "mautrix-discord",
+            url: "https://unreachable.invalid/mautrix-discord",
+            sha256: "9a3a45d01531a20e89ac6ae10b0b0beb0492acd7216a368aa062d1a5fecaf9cd",
+        }];
+        assert!(install(&dir, &pins).await.is_err());
+        assert_eq!(std::fs::read(dir.join("mautrix-discord")).unwrap(), b"old");
     }
 
     #[test]

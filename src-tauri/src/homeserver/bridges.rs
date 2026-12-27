@@ -110,11 +110,11 @@ pub const BRIDGES: &[Bridge] = &[
         legacy: true,
         builds: release!(
             "discord",
-            "v0.7.7",
+            "v0.7.8",
             "mautrix-discord",
-            "8db5ce8eb239acb79e9231e76f551bffde59b0f1aa0c3b70edae81fa1c97c79b",
-            "1f3b6953b4eae00d141ce706f6e97c1b5d0e50268a447bc605df2fa4f44c5d9d",
-            "033c115b7e5cd31b155a242ec372b0a862962baa5401690db2e0fa967689b9c9"
+            "d6e6a8cd850498d535ea2a7f5ad21e66c54bc6e116818f3553c01423bc9fa35c",
+            "7a28755b9577a7207ea774a2efc0076f3b9b9b45ba453fd5bc71eb51c87ad632",
+            "feffffa9a2365f28d7ed5044926a0d492362279466ece76e8add1ab2f4e6747f"
         ),
     },
     Bridge {
