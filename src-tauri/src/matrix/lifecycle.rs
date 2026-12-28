@@ -16,7 +16,7 @@ pub(super) async fn build_session(app: AppHandle, params: StartParams) -> Result
                 .pool_max_size(4),
             None::<PathBuf>,
         )
-        .sliding_sync_version_builder(VersionBuilder::DiscoverNative)
+        .sliding_sync_version_builder(VersionBuilder::DiscoverUnstable)
         .with_encryption_settings(EncryptionSettings {
             auto_enable_cross_signing: true,
             ..Default::default()

@@ -133,7 +133,7 @@ pub async fn db_all(dbs: State<'_, Databases>, name: String, sql: String, params
     let params = bind(params)?;
     query(connection(&dbs, &name)?, move |conn| {
         let mut stmt = conn.prepare_cached(&sql)?;
-        let columns: Vec<String> = stmt.column_names().iter().map(|c| c.to_string()).collect();
+        let columns: Vec<String> = stmt.column_names().map(str::to_string).collect();
         let mut cursor = stmt.query(params_from_iter(params))?;
         let mut rows = Vec::new();
         while let Some(row) = cursor.next()? {

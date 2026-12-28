@@ -37,17 +37,14 @@ pub(super) fn to_mx_event(room_id: &RoomId, item: &TimelineItem) -> Option<MxEve
         TimelineItemContent::MsgLike(msg) => Some(msg),
         _ => None,
     };
-    let reactions: Vec<MxReaction> = msg_like
-        .map(|m| {
-            m.reactions
-                .iter()
-                .map(|(key, senders)| MxReaction {
-                    key: key.clone(),
-                    senders: senders.keys().map(|user| user.to_string()).collect(),
-                })
-                .collect()
+    let reactions: Vec<MxReaction> = event
+        .reactions()
+        .iter()
+        .map(|(key, senders)| MxReaction {
+            key: key.clone(),
+            senders: senders.keys().map(|user| user.to_string()).collect(),
         })
-        .unwrap_or_default();
+        .collect();
     Some(MxEvent {
         id: event_id.to_string(),
         room_id: room_id.to_string(),
@@ -145,7 +142,11 @@ pub(super) fn map_content(content: &TimelineItemContent) -> Option<MxContent> {
                             text: answer.text,
                         })
                         .collect(),
-                    votes: result.votes,
+                    votes: result
+                        .votes
+                        .into_iter()
+                        .map(|(answer, voters)| (answer, voters.iter().map(ToString::to_string).collect()))
+                        .collect(),
                     max_selections: result.max_selections,
                     closed: result.end_time.is_some(),
                 })
