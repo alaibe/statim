@@ -51,10 +51,13 @@ jobs:
 
       - id: version
         name: Version files agree with the tag
+        env:
+          REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
           V=$(jq -r .expo.version app.json)
-          case "${{ github.ref }}" in
-            refs/tags/*) [ "${{ github.ref_name }}" = "v$V" ] || { echo "tag ${{ github.ref_name }} does not match app.json $V" >&2; exit 1; } ;;
+          case "$REF" in
+            refs/tags/*) [ "$REF_NAME" = "v$V" ] || { echo "tag $REF_NAME does not match app.json $V" >&2; exit 1; } ;;
           esac
           for pair in package.json:.version src-tauri/tauri.conf.json:.version; do
             found=$(jq -r "${pair#*:}" "${pair%%:*}")
@@ -74,8 +77,8 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          TAG: ${{ github.ref_name }}
         run: |
-          TAG="${{ github.ref_name }}"
           for attempt in $(seq 60); do
             ref=$(gh api "repos/$RELEASES_REPOSITORY/git/ref/tags/$TAG" --jq '"\(.object.type) \(.object.sha)"' 2>/dev/null || true)
             if [ "${ref%% *}" = tag ]; then
@@ -576,7 +579,7 @@ jobs:
     timeout-minutes: 20
     # makepkg runs on Arch itself: the job container can't run Docker.
     container:
-      image: archlinux:latest
+      image: archlinux:base-20261220.0.641360@sha256:ff915a70e9b20e35d4bd0b596df4d5955ad252c3df03b9fcc8f71890ea5ae334
     steps:
       - env:
           AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
