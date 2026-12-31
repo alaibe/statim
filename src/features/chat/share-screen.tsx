@@ -1,18 +1,20 @@
 import { FlashList } from "@shopify/flash-list";
 import { clearSharedPayloads, getSharedPayloads, type SharePayload } from "expo-sharing";
 import { useState } from "react";
+import { KeyboardAvoidingView, View } from "react-native";
 import { useAccountStore } from "@/core/account/account-store";
 import { errorMessage } from "@/core/errors";
 import { sessionFor, useChatStore } from "@/core/messaging/chat-store";
 import { draftKey } from "@/core/messaging/drafts";
 import { chatPermissions } from "@/core/messaging/permissions";
 import type { Chat } from "@/core/messaging/types";
-import { EmptyState, IconButton, PhoneHeader, Row, Screen, Skeleton, toast } from "@/design";
+import { EmptyState, IconButton, PhoneHeader, Row, Screen, SearchField, Skeleton, toast } from "@/design";
 import { openChatFromSheet } from "@/features/navigation/open";
 import { useBack } from "@/features/navigation/use-back";
 
 import { contentFromShare, deleteSharedFiles, isSharedText, sharedText } from "./attachments/shared-content";
 import { ChatAvatar } from "./chat-avatar";
+import { chatsMatching } from "./forward-targets";
 import { useChatTitles } from "./use-display-names";
 
 export function ShareScreen() {
@@ -56,25 +58,47 @@ function ChatPicker({ photos, onPick }: { photos: boolean; onPick: (chat: Chat) 
   const chats = useChatStore((s) => s.chats);
   const sessions = useChatStore((s) => s.sessions);
   const { titleOf, selfIdOf } = useChatTitles(chats);
+  const [query, setQuery] = useState("");
+  const trimmed = query.trim();
   const takesShare = (chat: Chat) => {
     const can = chatPermissions(chat, sessionFor({ sessions }, chat.id));
     return photos ? can.sendImages : can.attach;
   };
 
   return (
-    <FlashList
-      data={chats.filter(takesShare)}
-      keyExtractor={(c) => c.id}
-      ListEmptyComponent={<EmptyState boot="no chat fits" noMatch />}
-      renderItem={({ item }) => (
-        <Row
-          testID={`share-to-${item.id}`}
-          title={titleOf(item)}
-          leading={<ChatAvatar chat={item} selfId={selfIdOf(item)} size={28} />}
-          onPress={() => onPick(item)}
+    <KeyboardAvoidingView behavior="padding" className="flex-1">
+      <View className="px-4 pb-3 pt-3">
+        <SearchField
+          placeholder="Search chats"
+          value={query}
+          onChangeText={setQuery}
+          onClear={() => setQuery("")}
+          testID="share-search"
         />
-      )}
-    />
+      </View>
+      <FlashList
+        data={chatsMatching(chats.filter(takesShare), titleOf, query)}
+        keyExtractor={(c) => c.id}
+        keyboardShouldPersistTaps="handled"
+        // Else clearing a query leaves the list scrolled to its match.
+        maintainVisibleContentPosition={{ disabled: true }}
+        ListEmptyComponent={
+          trimmed ? (
+            <EmptyState noMatch boot="no match" text={`No chats match “${trimmed}”.`} />
+          ) : (
+            <EmptyState boot="no chat fits" noMatch />
+          )
+        }
+        renderItem={({ item }) => (
+          <Row
+            testID={`share-to-${item.id}`}
+            title={titleOf(item)}
+            leading={<ChatAvatar chat={item} selfId={selfIdOf(item)} size={28} />}
+            onPress={() => onPick(item)}
+          />
+        )}
+      />
+    </KeyboardAvoidingView>
   );
 }
 
